@@ -3,7 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ONE LIVE HUB — Шууд Дамжуулалт</title>
+  <title>ONE Championship — Шууд дамжуулалт | ONE LIVE HUB</title>
+  <meta name="description" content="ONE Championship-ийн шууд дамжуулалтыг үзэж, бусад үзэгчтэй чатлаарай.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ONE LIVE HUB">
+  <meta property="og:title" content="ONE Championship — Шууд дамжуулалт">
+  <meta property="og:description" content="Тулааныг шууд үзэж, бусад үзэгчтэй чатлаарай.">
+  <meta property="og:url" content="https://oneliveub.netlify.app/">
+  <meta property="og:image" content="https://oneliveub.netlify.app/one-championship-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ONE Championship сэдэвтэй хоёр тулаанчийн нүүр зураг">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ONE Championship — Шууд дамжуулалт">
+  <meta name="twitter:description" content="Тулааныг шууд үзэж, бусад үзэгчтэй чатлаарай.">
+  <meta name="twitter:image" content="https://oneliveub.netlify.app/one-championship-share.jpg">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.6.13"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -66,82 +80,105 @@
   </header>
 
   <!-- Main Single Video Area -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-6 flex flex-col justify-center">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-6 grid grid-cols-1 content-center items-start gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
+    <div class="min-w-0">
     
-    <!-- Video Player Wrapper -->
-    <div id="playerContainer" class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl">
+      <!-- Video Player Wrapper -->
+      <div id="playerContainer" class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl">
       
-      <!-- Iframe Player (YouTube / Facebook / Web Embed) -->
-      <iframe 
-        id="iframePlayer"
-        class="hidden w-full h-full"
-        referrerpolicy="strict-origin-when-cross-origin"
-        title="Live Stream"
-        frameborder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-        allowfullscreen>
-      </iframe>
+        <!-- Iframe Player (YouTube / Facebook / Web Embed) -->
+        <iframe 
+          id="iframePlayer"
+          class="hidden w-full h-full"
+          referrerpolicy="strict-origin-when-cross-origin"
+          title="Live Stream"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+          allowfullscreen>
+        </iframe>
 
-      <div id="playerMessage" class="absolute inset-0 grid place-items-center p-10 text-center text-sm text-zinc-300">Дамжуулалтыг ачаалж байна…</div>
+        <div id="playerMessage" class="absolute inset-0 grid place-items-center p-10 text-center text-sm text-zinc-300">Дамжуулалтыг ачаалж байна…</div>
 
-      <!-- Native Video Player (for .m3u8 / .mp4 direct links) -->
-      <video 
-        id="videoPlayer" 
-        class="hidden w-full h-full object-contain bg-black" 
-        controls 
-        autoplay 
-        playsinline>
-      </video>
+        <!-- Native Video Player (for .m3u8 / .mp4 direct links) -->
+        <video 
+          id="videoPlayer" 
+          class="hidden w-full h-full object-contain bg-black" 
+          controls 
+          autoplay 
+          playsinline>
+        </video>
 
-      <!-- VIDEO CORNER DONATION OVERLAY (Expanded) -->
-      <div id="cornerDonateBox" class="hidden player-overlay absolute top-3 right-3 z-20 rounded-xl p-2.5 sm:p-3 w-[225px] sm:w-[260px] transition-all">
-        <div class="flex items-center justify-between gap-2 mb-1.5">
-          <div class="flex items-center gap-1.5">
-            <span class="text-sm">☕</span>
-            <span class="text-[11px] font-extrabold text-amber-400 uppercase tracking-wide">Кофе авч өгөх</span>
+        <!-- VIDEO CORNER DONATION OVERLAY (Expanded) -->
+        <div id="cornerDonateBox" class="hidden player-overlay absolute top-3 right-3 z-20 rounded-xl p-2.5 sm:p-3 w-[225px] sm:w-[260px] transition-all">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <div class="flex items-center gap-1.5">
+              <span class="text-sm">☕</span>
+              <span class="text-[11px] font-extrabold text-amber-400 uppercase tracking-wide">Кофе авч өгөх</span>
+            </div>
+            <button onclick="toggleCornerDonate(false)" title="Хураах" class="w-5 h-5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center text-xs">
+              ✕
+            </button>
           </div>
-          <button onclick="toggleCornerDonate(false)" title="Хураах" class="w-5 h-5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center text-xs">
-            ✕
-          </button>
+
+          <div class="text-[10px] text-emerald-400 font-bold mb-1.5">Хаан Банк (Khan Bank)</div>
+
+          <div class="space-y-1.5">
+            <button onclick="copyText('64000500', 'ibanCornerBadge')" class="w-full flex items-center justify-between bg-zinc-900/95 hover:bg-zinc-800 border border-zinc-700/80 rounded-lg px-2 py-1.5 text-left transition">
+              <div>
+                <span class="block text-[9px] text-zinc-400 uppercase leading-none">IBAN</span>
+                <span class="font-mono text-xs font-bold text-white">64000500</span>
+              </div>
+              <span id="ibanCornerBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">Хуулах</span>
+            </button>
+
+            <button onclick="copyText('5171694698', 'accCornerBadge')" class="w-full flex items-center justify-between bg-zinc-900/95 hover:bg-zinc-800 border border-zinc-700/80 rounded-lg px-2 py-1.5 text-left transition">
+              <div>
+                <span class="block text-[9px] text-zinc-400 uppercase leading-none">Дансны дугаар</span>
+                <span class="font-mono text-xs font-bold text-amber-400">5171694698</span>
+              </div>
+              <span id="accCornerBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">Хуулах</span>
+            </button>
+          </div>
         </div>
 
-        <div class="text-[10px] text-emerald-400 font-bold mb-1.5">Хаан Банк (Khan Bank)</div>
+        <!-- VIDEO CORNER DONATION OVERLAY (Minimized Pill) -->
+        <button 
+          id="cornerDonateMini" 
+          onclick="toggleCornerDonate(true)"
+          class="flex player-overlay absolute top-3 right-3 z-20 items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-amber-400 hover:bg-zinc-900 transition">
+          <span>☕</span>
+          <span>Хаан Банк: 5171694698</span>
+        </button>
 
-        <div class="space-y-1.5">
-          <button onclick="copyText('64000500', 'ibanCornerBadge')" class="w-full flex items-center justify-between bg-zinc-900/95 hover:bg-zinc-800 border border-zinc-700/80 rounded-lg px-2 py-1.5 text-left transition">
-            <div>
-              <span class="block text-[9px] text-zinc-400 uppercase leading-none">IBAN</span>
-              <span class="font-mono text-xs font-bold text-white">64000500</span>
-            </div>
-            <span id="ibanCornerBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">Хуулах</span>
-          </button>
-
-          <button onclick="copyText('5171694698', 'accCornerBadge')" class="w-full flex items-center justify-between bg-zinc-900/95 hover:bg-zinc-800 border border-zinc-700/80 rounded-lg px-2 py-1.5 text-left transition">
-            <div>
-              <span class="block text-[9px] text-zinc-400 uppercase leading-none">Дансны дугаар</span>
-              <span class="font-mono text-xs font-bold text-amber-400">5171694698</span>
-            </div>
-            <span id="accCornerBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">Хуулах</span>
-          </button>
-        </div>
       </div>
 
-      <!-- VIDEO CORNER DONATION OVERLAY (Minimized Pill) -->
-      <button 
-        id="cornerDonateMini" 
-        onclick="toggleCornerDonate(true)"
-        class="flex player-overlay absolute top-3 right-3 z-20 items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-amber-400 hover:bg-zinc-900 transition">
-        <span>☕</span>
-        <span>Хаан Банк: 5171694698</span>
-      </button>
-
+      <!-- Compact Footer Note -->
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 px-1">
+        <span><a id="sourceLink" class="hidden text-amber-300 hover:underline" target="_blank" rel="noopener noreferrer">Эх холбоосоор нээх ↗</a></span>
+        <span id="syncStatusBadge" class="text-emerald-400/90 font-medium">Тохиргоог шалгаж байна…</span>
+      </div>
     </div>
 
-    <!-- Compact Footer Note -->
-    <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 px-1">
-      <span><a id="sourceLink" class="hidden text-amber-300 hover:underline" target="_blank" rel="noopener noreferrer">Эх холбоосоор нээх ↗</a></span>
-      <span id="syncStatusBadge" class="text-emerald-400/90 font-medium">Тохиргоог шалгаж байна…</span>
-    </div>
+    <section aria-labelledby="chatTitle" class="min-w-0 overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/75">
+      <header class="flex items-center justify-between gap-2 border-b border-zinc-800 px-4 py-3">
+        <h2 id="chatTitle" class="text-sm font-bold text-white">Үзэгчдийн чат</h2>
+        <span id="chatConnection" class="text-[11px] text-zinc-400">Холбогдож байна…</span>
+      </header>
+      <div class="relative">
+        <p id="chatEmpty" class="pointer-events-none absolute inset-x-0 top-12 px-5 text-center text-sm text-zinc-400">Чатад эхний зурвасаа бичээрэй.</p>
+        <ul id="chatMessages" aria-label="Зурвасууд" aria-live="polite" tabindex="0" class="h-56 overflow-y-auto lg:h-64"></ul>
+      </div>
+      <form id="chatForm" class="space-y-2 border-t border-zinc-800 p-3">
+        <label for="chatName" class="sr-only">Таны нэр</label>
+        <input id="chatName" required maxlength="24" autocomplete="nickname" placeholder="Таны нэр" class="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-base text-white focus:border-amber-500 focus:outline-none sm:text-sm">
+        <div class="flex gap-2">
+          <label for="chatMessage" class="sr-only">Зурвас</label>
+          <input id="chatMessage" required maxlength="300" autocomplete="off" placeholder="Зурвас бичих…" class="min-w-0 flex-1 rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-base text-white focus:border-amber-500 focus:outline-none sm:text-sm">
+          <button id="chatSend" type="submit" class="rounded-lg bg-amber-500 px-3 text-xs font-bold text-black hover:bg-amber-400 disabled:opacity-50">Илгээх</button>
+        </div>
+        <p id="chatFeedback" role="status" class="text-xs text-amber-300 empty:hidden"></p>
+      </form>
+    </section>
   </main>
 
   <!-- Donation Modal -->
@@ -196,5 +233,6 @@
   </div>
 
   <script type="module" src="/app.mjs"></script>
+  <script type="module" src="/chat.mjs"></script>
 </body>
 </html>
