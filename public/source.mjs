@@ -14,6 +14,11 @@ export function parseSource(value, siteHost = '') {
   const src = url.href;
   const frame = (src, trusted = true) => ({ type: 'frame', src, trusted });
 
+  // This player requires an ordinary cross-origin iframe.
+  if (url.origin === 'https://prodigyliquise.ddns.net' && url.pathname === '/f7el1d40-2328') {
+    return frame(src);
+  }
+
   if (['youtube.com', 'youtu.be', 'youtube-nocookie.com'].includes(host)) {
     const [page, video] = parts;
     const id = host === 'youtu.be' ? page
