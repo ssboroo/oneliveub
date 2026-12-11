@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Дэлхийд өрсөлдөж буй Монгол тамирчдын албан ёсны чансаа, амжилт, тэмцээний хуваарь.">
+  <title>Монгол тамирчид | ONE LIVE HUB</title>
+  <link rel="stylesheet" href="/athletes.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="shell nav" aria-label="Үндсэн цэс">
+      <a class="brand" href="/"><span aria-hidden="true">ONE</span> LIVE HUB</a>
+      <div class="nav-links">
+        <a href="/#watch">Шууд үзэх</a>
+        <a href="/#events">Хуваарь</a>
+        <a href="/athletes.html" aria-current="page">Тамирчид</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <h1>Дэлхийд өрсөлдөж буй <em>Монгол тамирчид</em></h1>
+        <p>Албан ёсны чансаа, тэмцээний үр дүн, дараагийн хуваарийг нэг дороос.</p>
+        <a class="text-link" href="/#events">2027 оны хуваарь <span aria-hidden="true">↗</span></a>
+      </div>
+      <div id="heroPhotos" class="hero-photos" aria-hidden="true"></div>
+    </header>
+
+    <section class="directory" aria-labelledby="directoryHeading">
+      <div class="section-head">
+        <h2 id="directoryHeading">Тамирчдын лавлах</h2>
+        <p id="directoryCount" role="status"></p>
+      </div>
+      <div class="search-row">
+        <label class="search"><span>Тамирчин хайх</span>
+          <input id="athleteSearch" type="search" autocomplete="off" placeholder="Монгол эсвэл латин нэр">
+        </label>
+        <label><span>Спорт</span><select id="athleteSport"><option value="">Бүх спорт</option></select></label>
+        <label><span>Эрэмбэ</span><select id="athleteSort">
+          <option value="featured">Онцлох</option>
+          <option value="name">Нэрээр</option>
+          <option value="rank">Спорт тус бүрийн чансаагаар</option>
+        </select></label>
+      </div>
+      <div id="directoryCards" class="cards"></div>
+      <p id="directoryEmpty" class="empty" hidden>Хайлтад тохирох тамирчин олдсонгүй.</p>
+    </section>
+
+    <section class="coverage" aria-labelledby="sourcesHeading">
+      <h2 id="sourcesHeading">Албан ёсны эх сурвалжууд</h2>
+      <p>Чансааг тухайн спортын холбооны ангилал, нийтэлсэн огноогоор харуулна. Тамирчны хуудсаас холбооны бүрэн бүртгэл рүү орж болно.</p>
+      <div class="source-links">
+        <a href="https://ijf.org/members/country/MGL" target="_blank" rel="noopener noreferrer">IJF · Монголын жүдо ↗</a>
+        <a href="https://uww.org/athletes" target="_blank" rel="noopener noreferrer">UWW · Бөх ↗</a>
+        <a href="https://www.onefc.com/athletes/" target="_blank" rel="noopener noreferrer">ONE Championship ↗</a>
+        <a href="https://www.ufc.com/athletes" target="_blank" rel="noopener noreferrer">UFC ↗</a>
+        <a href="https://worldathletics.org/athletes" target="_blank" rel="noopener noreferrer">World Athletics ↗</a>
+        <a href="https://www.fiba.basketball/en/players" target="_blank" rel="noopener noreferrer">FIBA ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="athleteDetail" aria-labelledby="detailName">
+    <button id="closeAthlete" class="close" type="button" aria-label="Хаах">×</button>
+    <div id="detailBody"></div>
+  </dialog>
+  <script type="module" src="/athletes.mjs"></script>
+</body>
+</html>
