@@ -183,7 +183,8 @@ export function withOfficialEvents(events, snapshot) {
   }
   for (const result of snapshot.oneUpdates ?? []) {
     const saved = merged.get(result.id);
-    if (saved && !saved.revision && saved.status !== 'completed') {
+    if (saved && saved.status !== 'completed' && /the inner circle 42/i.test(saved.title) &&
+        saved.athlete === 'Б. Энх-Оргил') {
       merged.set(result.id, { ...saved, ...result });
     }
   }
