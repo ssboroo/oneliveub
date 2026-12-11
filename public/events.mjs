@@ -1,3 +1,4 @@
+import { createCountdown, updateCountdowns } from './countdown.mjs';
 import { eventPoster } from './event-posters.mjs';
 
 const api = '/.netlify/functions/events';
@@ -5,6 +6,7 @@ const byId = (id) => document.getElementById(id);
 const filters = byId('eventFilters');
 const yearSelect = byId('eventYear');
 const athleteCards = byId('athleteCards');
+const featured = byId('featuredEvent');
 const cards = byId('eventCards');
 const notice = byId('eventNotice');
 const dialog = byId('eventAdmin');
@@ -20,8 +22,7 @@ const dateFormat = new Intl.DateTimeFormat('mn-MN', {
 });
 let events;
 let category = '';
-let state = '';
-let year = '2027';
+let year = '';
 let requestVersion = 0;
 let revision = '';
 
@@ -51,14 +52,6 @@ function filterGroup(options, label, change) {
 }
 
 filterGroup([['', 'Бүх спорт'], ...Object.entries(categories)], 'Спорт', (value) => { category = value; });
-filterGroup([['', 'Бүгд'], ['upcoming', 'Хуваарь'], ['live', 'LIVE'], ['completed', 'Үр дүн']], 'Төлөв', (value) => {
-  state = value;
-  if (value !== yearSelect.dataset.state) {
-    year = value === 'completed' || value === 'live' ? '' : value === 'upcoming' ? '2027' : year;
-    yearSelect.value = year;
-    yearSelect.dataset.state = value;
-  }
-});
 yearSelect.addEventListener('change', () => {
   year = yearSelect.value;
   render();
@@ -101,31 +94,9 @@ function participant(name, country, portrait) {
   return person;
 }
 
-function updateCountdowns() {
-  for (const element of cards.querySelectorAll('[data-start]')) {
-    if (element.dataset.dateOnly === 'yes') {
-      const todayInUlaanbaatar = Math.floor((Date.now() + 8 * 3600000) / 86400000);
-      const targetCalendarDay = Math.floor((Number(element.dataset.start) + 8 * 3600000) / 86400000);
-      const days = targetCalendarDay - todayInUlaanbaatar;
-      const label = days > 0 ? days + ' өдөр үлдлээ' : days === 0 ? 'Товлосон өдөр өнөөдөр' : 'Эхлэх тов өнгөрсөн';
-      if (element.textContent !== label) element.textContent = label;
-      continue;
-    }
-    const seconds = Math.ceil((Number(element.dataset.start) - Date.now()) / 1000);
-    if (seconds <= 0) {
-      if (element.textContent !== 'Товлосон цаг болсон') element.textContent = 'Товлосон цаг болсон';
-      continue;
-    }
-    const days = Math.floor(seconds / 86400);
-    const clock = [Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, seconds % 60]
-      .map((value) => String(value).padStart(2, '0')).join(':');
-    const text = (days ? days + ' өдөр · ' : '') + clock;
-    if (element.textContent !== text) element.textContent = text;
-  }
-}
-
-function eventCard(event) {
-  const article = node('article', 'event-card');
+function eventCard(event, featuredCard = false) {
+  const article = node('article', 'event-card' + (featuredCard ? ' event-featured' : ''));
+  article.dataset.eventId = event.id;
   const cover = node('div', 'event-cover');
   const artwork = eventPoster(event);
   if (artwork) {
@@ -139,7 +110,8 @@ function eventCard(event) {
   status.dataset.state = event.status;
   badges.append(node('span', '', categories[event.category]), status);
   cover.append(badges);
-  const body = node('div', 'flex flex-1 flex-col gap-3 p-4');
+  const body = node('div', 'event-card-body flex flex-1 flex-col gap-3 p-4');
+  if (featuredCard) body.append(node('p', 'event-next-label', 'Хамгийн ойрын тов'));
   body.append(node('h3', 'text-base font-extrabold leading-tight text-white', event.title));
   if (event.starts) {
     const datetime = event.starts.length > 10;
@@ -151,12 +123,11 @@ function eventCard(event) {
     time.dateTime = datetime ? event.starts + ':00+08:00' : event.starts;
     body.append(time);
     if (event.status === 'upcoming') {
-      const countdown = node('div', 'text-sm font-extrabold tabular-nums text-sky-300');
-      countdown.setAttribute('aria-label', 'Эхлэх хүртэлх хугацаа');
-      countdown.setAttribute('role', 'timer');
-      countdown.dataset.start = String(+date);
-      countdown.dataset.dateOnly = datetime ? 'no' : 'yes';
-      body.append(countdown);
+      const countdown = createCountdown(event.starts);
+      if (countdown) {
+        const label = event.session || (datetime ? 'Эхлэх хүртэл' : 'Эхлэх цаг зарлагдаагүй');
+        body.append(node('p', 'countdown-caption', label), countdown);
+      }
     }
   } else if (event.status === 'upcoming') {
     body.append(node('p', 'text-xs font-semibold text-sky-300', 'Огноо хүлээгдэж байна'));
@@ -195,81 +166,61 @@ function eventCard(event) {
   return article;
 }
 
-const profiles = [
-  { name: 'Б. Энх-Оргил', category: 'ONE', stats: 'ONE Championship · Албан ёсны статистик', source: 'https://www.onefc.com/athletes/enkh-orgil-baatarkhuu/' },
-  { name: 'Д. Батгэрэл', category: 'UFC', stats: 'Мэргэжлийн MMA · 12 ялалт, 5 ялагдал, 0 тэнцээ', source: 'https://www.ufc.com/athlete/batgerel-danaa' },
-  { name: 'Б. Баасанхүү', category: 'Judo', stats: '−48 кг · 2024 оны дэлхийн аварга, Парисын олимпын мөнгө', source: 'https://www.ijf.org/judoka/65319/overview' },
-  { name: 'Э. Цэндбаатар', category: 'Boxing', stats: 'Рио 2016 · 56 кг-ын шөвгийн найм', source: 'https://www.iba.sport/wp-content/uploads/2021/06/Boxing2016-Rio-2016-Olympic-Games-Results-Book.pdf#page=102' }
-];
-
 function eventYear(event) {
   return event.starts?.slice(0, 4) || event.year || '';
 }
 
-let lastProfileEvents;
-function renderAthletes() {
-  if (lastProfileEvents === events) return;
-  lastProfileEvents = events;
-  const knownNames = new Set(profiles.map(({ name }) => name));
-  const others = new Map();
-  for (const record of events) {
-    if (record.country !== 'MN' || record.status !== 'completed' || knownNames.has(record.athlete)) continue;
-    if (!others.has(record.athlete)) {
-      others.set(record.athlete, { name: record.athlete, category: record.category });
-    }
+function remainingEvent(event, now) {
+  if (!event) return false;
+  if (event.status === 'live') return true;
+  if (event.status !== 'upcoming') return false;
+  if (!event.starts) return true;
+  const lastDay = event.ends || event.starts;
+  if (lastDay.length === 16) return Date.parse(lastDay + ':00+08:00') > now;
+  return Date.parse(lastDay + 'T23:59:59+08:00') > now;
+}
+
+async function loadAthletePreview() {
+  try {
+    const response = await fetch('/athletes-data.json', { signal: AbortSignal.timeout(6500) });
+    if (!response.ok) return;
+    const athletes = await response.json();
+    athleteCards.replaceChildren(...athletes.slice(0, 8).map((athlete) => {
+      const card = node('a', 'focus-athlete-card');
+      card.href = '/athletes.html#' + athlete.id;
+      const photo = image(athlete.photo, '', athlete.name);
+      const info = node('div', '');
+      info.append(node('h3', '', athlete.name), node('p', '', athlete.sport));
+      if (athlete.rank) info.append(node('strong', '', '#' + athlete.rank.position + ' · ' + (athlete.rank.authority || athlete.authority)));
+      card.append(photo, info);
+      return card;
+    }));
+    byId('athleteDirectoryLink').textContent = 'Бүх ' + athletes.length + ' тамирчны статистик →';
+  } catch {
+    // The directory link remains available if the preview cannot load.
   }
-  athleteCards.replaceChildren(...[...profiles, ...others.values()].map((profile) => {
-    const records = events.filter((event) => event.country === 'MN' && event.athlete === profile.name);
-    const history = records.filter((event) => event.status === 'completed')
-      .sort((a, b) => (b.starts || '').localeCompare(a.starts || ''));
-    const card = node('article', 'rounded-2xl border border-zinc-800 bg-zinc-900/75 p-4');
-    card.append(participant(profile.name, 'MN', records.find((event) => event.athleteImage)?.athleteImage));
-    if (profile.stats) {
-      card.append(node('p', 'mt-3 text-sm font-semibold text-sky-200', profile.stats));
-    }
-    const details = node('details', 'mt-3 border-t border-zinc-800 pt-3');
-    details.append(node('summary', 'cursor-pointer text-sm font-semibold text-white', 'Бүртгэгдсэн үр дүн · ' + history.length));
-    const list = node('ul', 'mt-2 space-y-2');
-    for (const event of history) {
-      const item = node('li', 'rounded-lg bg-zinc-950/70 p-2.5 text-xs text-zinc-300');
-      const title = event.title + (event.opponent ? ' · ' + event.opponent : '');
-      item.append(node('p', 'font-semibold text-white', title));
-      if (event.starts) item.append(node('p', 'mt-0.5 text-zinc-400', event.starts.slice(0, 10)));
-      item.append(node('p', 'mt-1', event.result));
-      list.append(item);
-    }
-    details.append(list);
-    if (profile.source) {
-      const source = node('a', 'mt-3 inline-block text-xs font-semibold text-sky-300 hover:underline', 'Албан ёсны дэлгэрэнгүй ↗');
-      source.href = profile.source;
-      source.target = '_blank';
-      source.rel = 'noopener noreferrer';
-      details.append(source);
-    }
-    card.append(details);
-    return card;
-  }));
 }
 
 function render() {
   if (!events) return;
-  const rank = { live: 0, upcoming: 1, completed: 2 };
-  const options = [...new Set(['2027', ...events.map(eventYear).filter(Boolean)])].sort().reverse();
+  const now = Date.now();
+  const upcoming = events.filter((event) => event.country === 'MN' && remainingEvent(event, now));
+  const options = [...new Set(upcoming.map(eventYear).filter(Boolean))].sort().reverse();
   if (yearSelect.options.length !== options.length + 1 ||
       options.some((value, i) => yearSelect.options[i]?.value !== value)) {
     yearSelect.replaceChildren(...options.map((value) => new Option(value, value)), new Option('Бүх он', ''));
+    if (year && !options.includes(year)) year = '';
     yearSelect.value = year;
   }
-  const visible = events.filter((event) =>
-    event.country === 'MN' && (!category || event.category === category) &&
-    (!state || event.status === state) && (!year || eventYear(event) === year));
-  visible.sort((a, b) => rank[a.status] - rank[b.status] ||
-    (a.status === 'upcoming' ? (a.starts || '9999').localeCompare(b.starts || '9999') : b.starts.localeCompare(a.starts)));
-  cards.replaceChildren(...visible.map(eventCard));
+  const visible = upcoming.filter((event) => (!category || event.category === category) && (!year || eventYear(event) === year));
+  visible.sort((a, b) => Number(b.status === 'live') - Number(a.status === 'live') ||
+    (a.starts || '9999').localeCompare(b.starts || '9999'));
+  const first = visible.find((event) => event.starts);
+  featured.replaceChildren(...(first ? [eventCard(first, true)] : []));
+  cards.replaceChildren(...visible.filter((event) => event !== first).map((event) => eventCard(event)));
   notice.hidden = visible.length > 0;
-  notice.textContent = 'Энэ сонголтод тэмцээн бүртгэгдээгүй байна.';
-  updateCountdowns();
-  renderAthletes();
+  notice.textContent = 'Энэ сонголтод баталгаатай тов бүртгэгдээгүй байна.';
+  updateCountdowns(document);
 }
 
 async function refresh() {
@@ -278,7 +229,12 @@ async function refresh() {
     const response = await fetch(api, { signal: AbortSignal.timeout(8000) });
     if (!response.ok) throw new Error();
     const data = await response.json();
-    if (version !== requestVersion || JSON.stringify(events) === JSON.stringify(data.events)) return;
+    if (version !== requestVersion) return;
+    if (JSON.stringify(events) === JSON.stringify(data.events)) {
+      const visibleId = featured.firstElementChild?.dataset.eventId;
+      if (visibleId && !remainingEvent(events.find((event) => event.id === visibleId), Date.now())) render();
+      return;
+    }
     events = data.events;
     render();
   } catch {
@@ -366,5 +322,6 @@ form.addEventListener('submit', async (event) => {
 });
 
 refresh();
-setInterval(updateCountdowns, 1000);
+setInterval(() => updateCountdowns(document), 1000);
+loadAthletePreview();
 setInterval(() => { if (!document.hidden) refresh(); }, 15000);

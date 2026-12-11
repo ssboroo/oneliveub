@@ -22,6 +22,7 @@
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.6.13"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/events.css">
+  <link rel="stylesheet" href="/countdown.css">
   <link rel="stylesheet" href="/rainy.css">
   <style>
     body {
@@ -40,27 +41,22 @@
         <span>RAINY <b>SPORTS</b></span>
       </a>
       <nav aria-label="Үндсэн цэс" class="rainy-navlinks">
-        <a class="active" href="#top"><span aria-hidden="true">⌂</span> Нүүр</a>
-        <a href="#athletes"><span aria-hidden="true">▥</span> Тамирчид</a>
-        <a href="#rankings"><span aria-hidden="true">♜</span> Чансаа</a>
-        <a href="#events"><span aria-hidden="true">▦</span> Хуваарь</a>
-        <a href="#watch" class="rainy-nav-live" aria-controls="watch"><span aria-hidden="true">◉</span> Live</a>
-        <a href="#news"><span aria-hidden="true">▤</span> Мэдээ</a>
-        <a href="#videos"><span aria-hidden="true">▶</span> Видео</a>
+        <a class="active" href="#events">Хуваарь</a>
+        <a href="#athletes">Тамирчдын статистик</a>
       </nav>
       <form class="rainy-search" action="/athletes.html">
         <label class="rainy-sr" for="rainySearch">Тамирчин хайх</label>
         <span aria-hidden="true">⌕</span><input name="q" id="rainySearch" type="search" placeholder="Хайх…">
       </form>
+      <button id="openDonation" type="button" class="rainy-coffee" aria-label="Кофе авч өгөх"><span aria-hidden="true">☕</span><span class="coffee-label"> Кофе авч өгөх</span></button>
       <button type="button" class="rainy-button sign-in" onclick="openAdminModal()">Админ нэвтрэх</button>
     </div>
   </header>
 
   <main id="top">
-    <section id="watch" class="rainy-watch" aria-labelledby="livePlayerHeading">
+    <section id="watch" hidden class="rainy-watch" aria-labelledby="livePlayerHeading">
       <div class="rainy-watch-heading">
         <h2 id="livePlayerHeading" class="rainy-watch-label"><span aria-hidden="true">▶</span> Шууд дамжуулалт</h2>
-        <button id="openDonation" type="button" class="rainy-coffee"><span aria-hidden="true">☕</span> Кофе авч өгөх</button>
         <span id="ubClock" aria-label="Улаанбаатарын цаг">--:--:--</span>
       </div>
       <section aria-label="Шууд дамжуулалтын тоглуулагч ба чат" class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-6 grid grid-cols-1 content-center items-start gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
@@ -130,97 +126,33 @@
       </div>
     </section>
 
-    <section class="rainy-hero" aria-labelledby="rainyTitle">
+    <section class="rainy-hero focus-hero" aria-labelledby="rainyTitle">
       <picture>
         <source media="(max-width: 540px)" srcset="/rainy/athlete-hero-mobile.webp">
-            <img class="rainy-hero-art" src="/rainy/athlete-hero.webp" alt="Т. Тулга, Л. Энхрийлэн, Б. Энх-Оргил, Б. Баасанхүүгийн AI зурагт эвлүүлэг" fetchpriority="high">
+        <img class="rainy-hero-art" src="/rainy/athlete-hero.webp" alt="" fetchpriority="high">
       </picture>
       <div class="rainy-hero-inner">
-        <h1 id="rainyTitle">Дэлхийд өрсөлдөж буй<br>Монгол тамирчдын<br><em>нэгдсэн портал</em></h1>
-        <div class="rainy-hero-links">
-          <a href="#watch"><b aria-hidden="true">◉</b> Live дамжуулалт</a>
-          <a href="/athletes.html"><b aria-hidden="true">▥</b> Тамирчдын статистик</a>
-          <a href="#rankings"><b aria-hidden="true">♜</b> Дэлхийн чансаа</a>
-          <a href="#events"><b aria-hidden="true">▦</b> Тэмцээний хуваарь</a>
+        <h1 id="rainyTitle">Монгол тамирчид<br><em>Хуваарь ба статистик</em></h1>
+        <div class="focus-actions">
+          <a href="#events" class="rainy-button">Дараагийн тэмцээн ↓</a>
+          <a href="/athletes.html" class="focus-secondary">Тамирчдын статистик →</a>
         </div>
-        <a href="#watch" class="rainy-button">Одоо үзэх <span aria-hidden="true">▶</span></a>
       </div>
     </section>
 
-    <div class="rainy-grid">
-      <article class="rainy-feature rainy-panel" aria-labelledby="eventTitleDisplay">
-        <div class="rainy-feature-copy">
-          <span id="liveStatusText" class="rainy-live">ДАМЖУУЛАЛТ</span>
-          <h2 id="eventTitleDisplay">Шууд дамжуулалт</h2>
-          <a href="#watch" class="rainy-button red">Шууд үзэх <span aria-hidden="true">▶</span></a>
-        </div>
-      </article>
-
-      <section class="rainy-panel rainy-schedule" aria-labelledby="rainyScheduleTitle">
-        <div class="rainy-panel-heading">
-          <h2 id="rainyScheduleTitle">▦ Тэмцээний хуваарь</h2><a href="#events">Бүгдийг харах →</a>
-        </div>
-        <div id="rainySchedule" class="rainy-list"><p class="rainy-note">Хуваарь ачаалж байна…</p></div>
-      </section>
-
-      <section id="rankings" class="rainy-panel rainy-ranking" aria-labelledby="rainyRankingTitle">
-        <div class="rainy-panel-heading">
-          <h2 id="rainyRankingTitle">♜ Дэлхийн чансаа</h2><a href="/athletes.html?sort=rank">Бүгдийг харах →</a>
-        </div>
-        <div id="rainyRankTabs" class="rainy-tabs" aria-label="Спортын холбоо"></div>
-        <div id="rainyRanks" class="rainy-list"><p class="rainy-note">Чансаа ачаалж байна…</p></div>
-        <a class="rainy-team-rank" href="https://www.fiba.basketball/en/ranking/men" target="_blank" rel="noopener noreferrer">
-          <strong>FIBA · Эрэгтэй шигшээ баг</strong>
-          <span>Дэлхий <b>#99</b> · Ази/Номхон далай <b>#22</b> ↗</span>
-        </a>
-      </section>
-
-      <section id="news" class="rainy-panel rainy-news" aria-labelledby="rainyNewsTitle">
-        <div class="rainy-panel-heading">
-          <h2 id="rainyNewsTitle">Мэдээ, мэдээлэл</h2><a href="#events">Үр дүн харах →</a>
-        </div>
-        <div class="rainy-news-layout">
-          <a class="rainy-story" href="https://www.onefc.com/news/one-fight-night-38-andrade-vs-baatarkhuu-results-and-highlights-for-every-match/" target="_blank" rel="noopener noreferrer">
-            <img src="/rainy/one-news.webp" alt="Б. Энх-Оргил ONE Fight Night 38 тэмцээнд">
-            <div><span>МОНГОЛ СПОРТ</span><h3>Б. Энх-Оргил ONE-ийн дэлхийн аварга болсон тулаан</h3><small>ONE Championship · 2025.12.06</small></div>
-          </a>
-          <div class="rainy-headlines" id="officialHeadlines">
-            <a href="https://www.ijf.org/news/show/48-kg-tsunoda-takes-the-biggest-prize-of-all" target="_blank" rel="noopener noreferrer"><img src="/rainy/ijf-65319.webp" alt=""><span>Б. Баасанхүүгийн олимпын мөнгөн медаль<small>IJF · Парис 2024</small></span></a>
-            <a href="https://uww.org/articles/ranking-series-hosts-2027-zagreb-coralville-ulaanbaatar" target="_blank" rel="noopener noreferrer"><img src="/rainy/uww-tulga.webp" alt=""><span>Улаанбаатар 2027 оны UWW Ranking Series-ийг зохион байгуулна<small>United World Wrestling</small></span></a>
-            <a href="https://about.fiba.basketball/en/news/mongolia-to-host-fiba-3x3-asia-cup-2027" target="_blank" rel="noopener noreferrer"><img src="/rainy/khulan.webp" alt=""><span>FIBA 3×3 Азийн цом Монголд болно<small>FIBA · 2027 оны хуваарь</small></span></a>
-          </div>
-        </div>
-      </section>
-
-      <section id="videos" class="rainy-panel rainy-video" aria-labelledby="rainyVideoTitle">
-        <div class="rainy-panel-heading">
-          <h2 id="rainyVideoTitle">▶ Видео</h2><a href="#watch">Тоглуулагч →</a>
-        </div>
-        <a class="rainy-video-frame" href="https://www.onefc.com/videos/enkh-orgil-baatarkhuu-submits-fabricio-andrade-and-wins-the-one-bantamweight-mma-world-title/" target="_blank" rel="noopener noreferrer">
-          <img src="/rainy/one-news.webp" alt="Б. Энх-Оргилын аваргын тулааны бичлэг">
-          <span class="rainy-play" aria-hidden="true">▶</span><strong>Б. Энх-Оргилын ялалтын мөч</strong>
-        </a>
-        <div class="rainy-video-sources"><a href="https://www.onefc.com/videos/" target="_blank" rel="noopener noreferrer">Тулаан, тойм ↗</a><a href="https://judotv.com/" target="_blank" rel="noopener noreferrer">Жүдогийн бичлэг ↗</a></div>
-      </section>
-
-      <aside class="rainy-panel rainy-promo">
-        <div><h2>Тамирчдаа<br>илүү ойроос</h2><p>Фото, чансаа, үр дүн, дараагийн тэмцээн</p><a href="/athletes.html" class="rainy-button">Лавлах үзэх →</a></div>
-        <div class="rainy-phone" aria-hidden="true"><span>RAINY <b>SPORTS</b></span><img src="/rainy/ijf-25493.webp" alt=""><i></i><i></i><i></i></div>
-      </aside>
-    </div>
   <section id="events" aria-labelledby="eventsTitle" class="mx-auto mb-10 w-full max-w-6xl scroll-mt-24 px-3 sm:px-4">
     <div class="border-t border-zinc-800 pt-6">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="eventsTitle" class="text-2xl font-black tracking-tight text-white sm:text-3xl">Удахгүй болох тэмцээнүүд</h2>
-          <p class="mt-1 text-xs text-zinc-400">Монголын тамирчид, шигшээ багийн баталгаажсан олон улсын хуваарь. Цагийг Улаанбаатарын цагаар харуулав.</p>
+          <p class="mt-1 text-xs text-zinc-400">Монголын тамирчин, шигшээ багийн баталгаажсан тов · Улаанбаатарын цаг</p>
         </div>
       </div>
       <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
         <label class="flex items-center gap-2 text-xs font-semibold text-zinc-300">Он
           <select id="eventYear" class="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white">
-            <option value="2027" selected>2027</option>
-            <option value="">Бүх он</option>
+            <option value="" selected>Бүх он</option>
+            <option value="2027">2027</option>
           </select>
         </label>
         <a href="#athletes" class="text-sm font-bold text-sky-300 hover:underline">Тамирчдын үзүүлэлт ↓</a>
@@ -231,11 +163,12 @@
       </div>
       <div id="eventFilters" aria-label="Тэмцээн шүүх" class="my-4 flex flex-wrap items-center gap-2"></div>
       <p id="eventNotice" role="status" class="py-3 text-sm text-zinc-400">Тэмцээнүүдийг ачаалж байна…</p>
+      <div id="featuredEvent"></div>
       <div id="eventCards" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
       <section id="athletes" aria-labelledby="athleteHeading" class="mt-10 scroll-mt-24 border-t border-zinc-800 pt-6">
-        <h2 id="athleteHeading" class="mb-4 text-2xl font-black text-white">Тамирчдын үзүүлэлт ба өмнөх тулаан</h2>
-        <a href="/athletes.html" class="mb-4 inline-block text-sm font-bold text-sky-300 hover:underline">Бүх бүртгэлтэй тамирчны чансаа, профайл ↗</a>
-        <div id="athleteCards" class="grid gap-4 sm:grid-cols-2"></div>
+        <h2 id="athleteHeading" class="mb-4 text-2xl font-black text-white">Тамирчдын статистик</h2>
+        <a id="athleteDirectoryLink" href="/athletes.html" class="mb-4 inline-block text-sm font-bold text-sky-300 hover:underline">Бүх бүртгэлтэй тамирчны чансаа, профайл ↗</a>
+        <div id="athleteCards" class="focus-athletes"></div>
       </section>
     </div>
   </section>
@@ -349,7 +282,7 @@
   <script type="module" src="/app.mjs"></script>
   <script type="module" src="/chat.mjs"></script>
   <script type="module" src="/events.mjs"></script>
-  <script type="module" src="/rainy.mjs"></script>
+
   <script type="module" src="/donation.mjs"></script>
   <script type="module" src="/reminders.mjs"></script>
 </body>

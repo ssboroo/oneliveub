@@ -1,0 +1,7 @@
+.sports-countdown{display:flex;align-items:stretch;gap:6px;min-height:53px;font-variant-numeric:tabular-nums}
+.countdown-unit{min-width:0;flex:1;max-width:88px;display:grid;justify-items:center;align-content:center;padding:7px 5px;background:linear-gradient(160deg,#16365e,#0d213a);border:1px solid #295080;border-radius:9px;color:#abd4f8}
+.countdown-unit strong{font-weight:900;font-size:clamp(19px,3vw,31px);letter-spacing:-.05em;line-height:1;color:#ecf7ff}
+.countdown-unit small{font-size:10px;margin-top:4px;text-transform:uppercase;line-height:1.15;font-weight:700}
+.sports-countdown[data-mode="exact"] .countdown-unit:last-child{background:linear-gradient(160deg,#1065aa,#16416e);border-color:#347cba}
+.sports-countdown[data-mode="date"] .countdown-unit{flex:0 0 68px}
+.countdown-message{display:grid;place-content:center;text-align:center;padding:8px;border:1px solid #254a70;border-radius:8px;color:#a7cee9;font-size:12px}

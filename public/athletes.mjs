@@ -1,3 +1,5 @@
+import { createCountdown, updateCountdowns } from './countdown.mjs';
+
 const byId = (id) => document.getElementById(id);
 const search = byId('athleteSearch');
 const sport = byId('athleteSport');
@@ -130,30 +132,12 @@ function eventDate(event) {
   return localDate.format(dateFor(event.starts)) + (event.starts.length > 10 ? ' · ' + event.starts.slice(11, 16) : '');
 }
 
-function updateTimers() {
-  for (const label of detail.querySelectorAll('[data-countdown]')) {
-    const value = label.dataset.countdown;
-    const start = +dateFor(value);
-    const now = Date.now();
-    let output = 'Товлосон цаг болсон';
-    if (value.length === 10) {
-      const ubDay = (ms) => Math.floor((ms + 8 * 3600000) / 86400000);
-      const days = ubDay(start) - ubDay(now);
-      output = days > 0 ? days + ' өдөр үлдлээ' : days === 0 ? 'Өнөөдөр' : 'Товлосон өдөр өнгөрсөн';
-    } else if (start > now) {
-      const seconds = Math.ceil((start - now) / 1000);
-      const days = Math.floor(seconds / 86400);
-      const clock = [Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, seconds % 60]
-        .map((part) => String(part).padStart(2, '0')).join(':');
-      output = (days ? days + ' өдөр · ' : '') + clock;
-    }
-    if (label.textContent !== output) label.textContent = output;
-  }
-}
+function updateTimers() { updateCountdowns(detail); }
 
 function matches(event, athlete) {
   if (event.country !== 'MN') return false;
   if (event.athleteId) return event.athleteId === athlete.id;
+  if (event.participantIds?.includes(athlete.id)) return true;
   return [athlete.name, athlete.latin, ...(athlete.aliases ?? [])]
     .some((name) => normalize(name) === normalize(event.athlete ?? ''));
 }
@@ -179,10 +163,11 @@ function scheduledSection(athlete) {
         element('small', '', eventDate(event)));
       if (event.status === 'live') row.append(element('small', '', '● LIVE'));
       if (event.status === 'upcoming' && event.starts) {
-        const timer = element('small', '');
-        timer.dataset.countdown = event.starts;
-        timer.setAttribute('role', 'timer');
-        row.append(timer);
+        const timer = createCountdown(event.starts);
+        if (timer) {
+          if (event.session) row.append(element('small', '', event.session));
+          row.append(timer);
+        }
       }
       if (event.watch) row.append(external('Дамжуулалт үзэх', event.watch));
       list.append(row);

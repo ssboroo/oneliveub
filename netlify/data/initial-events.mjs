@@ -1,6 +1,26 @@
 const enkhOrgil = 'https://cdn.onefc.com/wp-content/uploads/2023/04/Enkh-Orgil_Baatarkhuu-Hero-1200x1165-1.png';
 
 export const initialEvents = [
+  ...[
+    ['18', 'I өдөр', 'Б. Сүхбат, Т. Ариунзаяа, М. Нандин-Эрдэнэ, Б. Уранзаяа зэрэг тамирчид бүртгэлтэй.', ['ijf-25494', 'ijf-49344', 'ijf-49343', 'ijf-69411']],
+    ['19', 'II өдөр', 'Л. Энхрийлэн, Б. Ганхайч нар бүртгэлтэй.', ['ijf-25493', 'ijf-8325']],
+    ['20', 'III өдөр', 'А. Адъяасүрэн, Д. Номинзул нар бүртгэлтэй.', ['ijf-54432', 'ijf-40819']]
+  ].map(([day, label, lineup, participantIds]) => ({
+    id: 'ijf-dushanbe-masters-2026-' + day,
+    title: 'Душанбегийн жүдо Мастерс · ' + label,
+    category: 'Judo',
+    country: 'MN',
+    athlete: 'Монголын жүдо бөхийн баг',
+    participantIds,
+    poster: 'https://cdnv3.ijf.org/files/upload/2026/11/F_3e3ca19f_1795609160.png',
+    starts: '2026-12-' + day + 'T20:00',
+    session: 'Шигшээ блок эхлэх хүртэл',
+    status: 'upcoming',
+    details: lineup + ' 20:00 нь шигшээ блокийн эхлэх цаг. Урьдчилсан барилдааны цагийг IJF хараахан зарлаагүй.',
+    source: 'https://78884ca60822a34fb0e6-082b8fd5551e97bc65e327988b444396.ssl.cf3.rackcdn.com/up/2026/12/Dushanbe_MAS_2026_Outlines_ver-1796804406.pdf',
+    watch: 'https://judotv.com/'
+  })),
+
   {
     id: 'one-inner-circle-42',
     category: 'ONE',
