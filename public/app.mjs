@@ -2,7 +2,6 @@ import { defaultConfig, parseSource } from './source.mjs';
 
 const byId = (id) => document.getElementById(id);
 const api = '/.netlify/functions/stream';
-const watchPanel = byId('watch');
 const iframe = byId('iframePlayer');
 const video = byId('videoPlayer');
 const message = byId('playerMessage');
@@ -32,7 +31,8 @@ function stopPlayback() {
 
 function apply(next) {
   config = next;
-  if (watchPanel.hidden || activeUrl === next.streamUrl) return;
+  byId('liveEventTitle').textContent = next.title;
+  if (activeUrl === next.streamUrl) return;
   stopPlayback();
   activeUrl = next.streamUrl;
 
@@ -147,17 +147,6 @@ const clock = new Intl.DateTimeFormat('en-GB', {
 function updateClock() {
   byId('ubClock').textContent = clock.format();
 }
-function updatePlayerVisibility() {
-  watchPanel.hidden = location.hash !== '#watch';
-  if (watchPanel.hidden) stopPlayback();
-  else {
-    apply(config);
-    watchPanel.scrollIntoView({ block: 'start' });
-  }
-}
-
-window.addEventListener('hashchange', updatePlayerVisibility);
-updatePlayerVisibility();
 updateClock();
 setInterval(updateClock, 1000);
 sync();
