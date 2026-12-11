@@ -24,16 +24,32 @@ function element(tag, className, label) {
   return result;
 }
 
-function portrait(athlete, decorative = false) {
+const editorialPortraits = {
+  'enkh-orgil': '/rainy/stats-enkh.webp',
+  'ijf-25493': '/rainy/stats-enkhriilen.webp',
+  'uww-tulga': '/rainy/stats-tulga.webp'
+};
+
+function portrait(athlete, eager = false) {
   const placeholder = element('span', 'initials', athlete.name.split(' ').at(-1).slice(0, 2).toUpperCase());
   placeholder.setAttribute('aria-hidden', 'true');
-  if (!athlete.photo) return placeholder;
+  const artwork = editorialPortraits[athlete.id];
+  const source = artwork || athlete.photo;
+  if (!source) return placeholder;
+
   const img = element('img', '');
-  img.src = athlete.photo;
-  img.alt = decorative ? '' : athlete.name;
-  img.loading = decorative ? 'eager' : 'lazy';
+  img.src = source;
+  img.alt = artwork ? athlete.name + ' · AI хөрөг' : athlete.name;
+  img.loading = eager ? 'eager' : 'lazy';
   img.referrerPolicy = 'no-referrer';
-  img.addEventListener('error', () => img.replaceWith(placeholder), { once: true });
+  img.addEventListener('error', () => {
+    if (artwork && athlete.photo && img.src.endsWith(artwork)) {
+      img.src = athlete.photo;
+      img.alt = athlete.name;
+    } else {
+      img.replaceWith(placeholder);
+    }
+  });
   return img;
 }
 
@@ -54,9 +70,10 @@ function createCard(athlete) {
   card.href = '#' + athlete.id;
   const image = element('div', 'card-photo');
   image.append(portrait(athlete), element('span', 'tag', athlete.sport));
+  if (editorialPortraits[athlete.id]) image.append(element('span', 'portrait-credit', 'AI хөрөг'));
   const content = element('div', 'card-content');
   content.append(element('h3', '', athlete.name), element('p', 'latin', athlete.latin), metric(athlete),
-    element('span', 'card-action', 'Профайл үзэх ↗'));
+    element('span', 'card-action', 'Статистик үзэх →'));
   card.append(image, content);
   return card;
 }
@@ -123,7 +140,7 @@ function matches(event, athlete) {
 }
 
 function scheduledSection(athlete) {
-  const section = element('section', '');
+  const section = element('section', 'detail-section');
   section.append(element('h3', '', 'Дараагийн тэмцээн'));
   const dayStart = Date.now() - ((Date.now() + 8 * 3600000) % 86400000);
   const next = (calendar ?? []).filter((event) => {
@@ -159,60 +176,147 @@ function scheduledSection(athlete) {
   return section;
 }
 
-function resultSection(athlete) {
-  const section = element('section', '');
-  section.append(element('h3', '', 'Бүртгэгдсэн үр дүн'));
+function historyFor(athlete) {
   const eventResults = (calendar ?? []).filter((event) => matches(event, athlete) && event.status === 'completed')
     .map((event) => [event.starts?.slice(0, 10) ?? '', event.title, event.result, event.source]);
-  const history = [...eventResults, ...(athlete.results ?? [])]
-    .sort((a, b) => b[0].localeCompare(a[0]));
+  return [...eventResults, ...(athlete.results ?? [])].sort((a, b) => b[0].localeCompare(a[0]));
+}
+
+function resultSection(athlete, limit) {
+  const section = element('section', 'detail-section');
+  section.append(element('h3', '', limit ? 'Сүүлийн үр дүн' : 'Бүртгэгдсэн үр дүн'));
+  const history = historyFor(athlete);
   if (!history.length) section.append(element('p', 'detail-muted', 'Дэлгэрэнгүй үр дүнг холбооны профайлаас үзнэ үү.'));
-  const list = element('ul', '');
-  for (const [date, title, result, url] of history) {
-    const row = element('li', '');
-    row.append(element('strong', '', title), element('small', '', [date, result].filter(Boolean).join(' · ')));
-    if (url) row.append(external('Үр дүнгийн эх сурвалж', url));
+
+  const list = element('ol', 'result-list');
+  for (const [date, title, result, url] of history.slice(0, limit ?? history.length)) {
+    const row = element('li', 'result-row');
+    const details = element('div', 'result-content');
+    if (date) {
+      const time = element('time', 'result-date', date);
+      time.dateTime = date;
+      row.append(time);
+    }
+    details.append(element('strong', '', title), element('p', 'result-outcome', result));
+    if (url) details.append(external('Эх сурвалж', url));
+    row.append(details);
     list.append(row);
   }
   if (history.length) section.append(list);
-  if (athlete.resultsUrl) section.append(external('Холбооны бүрэн үр дүн', athlete.resultsUrl));
+  if (!limit && athlete.resultsUrl) section.append(external('Холбооны бүрэн үр дүн', athlete.resultsUrl));
   return section;
+}
+
+function recordChart(athlete) {
+  const record = athlete.stats.find(([label, value]) =>
+    /ялалт\s*\/\s*ялагдал/i.test(label) && /^\d+\s*[-–—]\s*\d+(?:\s*[-–—]\s*\d+)?$/.test(value));
+  if (!record) return null;
+  const [label, value] = record;
+  const counts = value.split(/[-–—]/).map(Number);
+  const total = counts.reduce((sum, count) => sum + count, 0);
+  if (!total) return null;
+
+  const section = element('section', 'detail-section record-section');
+  section.append(element('h3', '', 'Ялалт ба ялагдал'), element('p', 'detail-muted', label));
+  const chart = element('div', 'record-chart');
+  chart.setAttribute('aria-hidden', 'true');
+  const legend = element('ul', 'record-legend');
+  const captions = ['Ялалт', 'Ялагдал', 'Тэнцээ'];
+  for (const [index, count] of counts.entries()) {
+    const color = 'record-color-' + index;
+    if (count) {
+      const slice = element('span', color);
+      slice.style.flexGrow = count;
+      chart.append(slice);
+    }
+    const item = element('li', '');
+    item.append(element('span', 'record-dot ' + color), element('span', '', captions[index]), element('strong', '', String(count)));
+    legend.append(item);
+  }
+  section.append(chart, legend);
+  return section;
+}
+
+function statsOverview(athlete) {
+  const panel = element('div', 'profile-overview');
+  const grid = element('dl', 'stat-grid');
+  function addMetric(label, value, caption) {
+    const box = element('div', 'stat-tile');
+    box.append(element('dt', '', label), element('dd', '', value));
+    if (caption) box.append(element('span', 'stat-caption', caption));
+    grid.append(box);
+  }
+
+  if (athlete.rank) addMetric('Дэлхийн чансаа', '#' + athlete.rank.position,
+    [athlete.authority, athlete.rank.discipline, athlete.rank.asOf].filter(Boolean).join(' · '));
+  for (const [label, value] of athlete.stats) addMetric(label, value);
+  panel.append(grid);
+
+  const record = recordChart(athlete);
+  if (record) panel.append(record);
+  panel.append(resultSection(athlete, 3));
+  return panel;
+}
+
+let activeProfileTab = 'overview';
+
+function renderProfileTab() {
+  const panel = byId('profilePanel');
+  if (!selected || !panel) return;
+  for (const tab of detail.querySelectorAll('[data-profile-section]')) {
+    tab.setAttribute('aria-pressed', String(tab.dataset.profileSection === activeProfileTab));
+  }
+  const contents = activeProfileTab === 'results' ? resultSection(selected) :
+    activeProfileTab === 'schedule' ? scheduledSection(selected) : statsOverview(selected);
+  panel.replaceChildren(contents);
+  updateTimers();
 }
 
 function showProfile(athlete) {
   const head = element('header', 'detail-head');
-  const names = element('div', '');
+  const names = element('div', 'profile-identity');
   const heading = element('h2', '', athlete.name);
   heading.id = 'detailName';
-  names.append(element('p', 'detail-muted', 'Монгол · ' + athlete.sport),
+  names.append(element('p', 'profile-kicker', 'Монгол · ' + athlete.sport + ' · ' + athlete.authority),
     heading, element('p', 'detail-muted', athlete.latin));
-  head.append(portrait(athlete), names);
+  const sources = element('div', 'profile-sources');
+  sources.append(external('Албан ёсны профайл', athlete.source));
+  if (athlete.rankingUrl) sources.append(external('Чансааны эх сурвалж', athlete.rankingUrl));
+  names.append(sources);
+  const image = element('div', 'profile-photo');
+  image.append(portrait(athlete, true));
+  if (editorialPortraits[athlete.id]) image.append(element('span', 'portrait-credit', 'AI хөрөг'));
+  head.append(names, image);
 
-  const body = element('div', 'detail-body');
-  const stats = element('section', '');
-  stats.append(element('h3', '', 'Чансаа ба үзүүлэлт'));
-  if (athlete.rank) {
-    stats.append(element('p', '', '#' + athlete.rank.position + ' · ' + athlete.authority + ' · ' + athlete.rank.discipline));
-    if (athlete.rank.asOf) stats.append(element('p', 'detail-muted', 'Чансааны огноо · ' + athlete.rank.asOf));
-  } else {
-    stats.append(element('p', 'detail-muted', 'Чансааны баталгаатай тоо хараахан бүртгэгдээгүй.'));
+  const tabs = element('div', 'profile-tabs');
+  tabs.setAttribute('role', 'group');
+  tabs.setAttribute('aria-label', 'Тамирчны мэдээлэл');
+  for (const [key, label] of [['overview', 'Тойм'], ['results', 'Бүх үр дүн'], ['schedule', 'Хуваарь']]) {
+    const button = element('button', '', label);
+    button.type = 'button';
+    button.dataset.profileSection = key;
+    button.setAttribute('aria-controls', 'profilePanel');
+    button.addEventListener('click', () => {
+      activeProfileTab = key;
+      renderProfileTab();
+    });
+    tabs.append(button);
   }
-  const summary = element('ul', '');
-  for (const [label, value] of athlete.stats) {
-    summary.append(element('li', '', label + ' · ' + value));
-  }
-  stats.append(summary, external(athlete.authority + ' албан ёсны профайл', athlete.source));
-  if (athlete.rankingUrl) stats.append(document.createElement('br'), external('Дэлхийн чансааны бүртгэл', athlete.rankingUrl));
 
-  body.append(stats, scheduledSection(athlete), resultSection(athlete));
-  detail.replaceChildren(head, body);
-  updateTimers();
+  const panel = element('div', 'detail-body');
+  panel.id = 'profilePanel';
+  detail.replaceChildren(head, tabs, panel);
+  renderProfileTab();
   if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
 }
 
 function syncProfile() {
   selected = athletes.find((athlete) => '#' + athlete.id === location.hash);
-  if (selected) showProfile(selected);
+  if (selected) {
+    activeProfileTab = 'overview';
+    showProfile(selected);
+  }
   else if (dialog.open) dialog.close();
 }
 
@@ -236,13 +340,7 @@ async function loadCalendar() {
   } catch {
     calendarFailed = !calendar;
   }
-  if (selected) {
-    const active = detail.querySelector('.detail-body section:nth-child(2)');
-    if (active) active.replaceWith(scheduledSection(selected));
-    const results = detail.querySelector('.detail-body section:nth-child(3)');
-    if (results) results.replaceWith(resultSection(selected));
-    updateTimers();
-  }
+  if (selected) renderProfileTab();
 }
 
 try {
@@ -251,8 +349,6 @@ try {
   athletes = await response.json();
   const sports = [...new Set(athletes.map((athlete) => athlete.sport))].sort((a, b) => a.localeCompare(b, 'mn'));
   sport.append(...sports.map((label) => new Option(label, label)));
-  byId('heroPhotos').replaceChildren(...['enkh-orgil', 'ijf-25493', 'uww-tulga']
-    .map((id) => athletes.find((athlete) => athlete.id === id)).filter(Boolean).map((athlete) => portrait(athlete, true)));
   renderDirectory();
   syncProfile();
   loadCalendar();
