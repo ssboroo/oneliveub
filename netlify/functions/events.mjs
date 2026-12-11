@@ -8,29 +8,45 @@ const respond = (data, status = 200) =>
   Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } });
 const digest = (value) => createHash('sha256').update(value).digest();
 
+function mergeEvents(stored = []) {
+  const byId = new Map(initialEvents.map((event) => [event.id, event]));
+  for (const event of stored ?? []) {
+    if (event.revision || !byId.has(event.id)) byId.set(event.id, event);
+  }
+  return [...byId.values()].filter((event) => event.country === 'MN');
+}
+
 function readEvent(data) {
   const fields = {};
   for (const [name, max] of Object.entries({
     title: 120, athlete: 90, opponent: 90, country: 2, opponentCountry: 2,
-    category: 12, status: 12, starts: 16, result: 240
+    category: 12, status: 12, year: 4, starts: 16, ends: 10, details: 240, result: 240
   })) {
     fields[name] = typeof data?.[name] === 'string' ? data[name].trim() : '';
     if (fields[name].length > max) throw new Error();
   }
 
-  const { title, athlete, country, opponentCountry, category, status, starts, result } = fields;
-  if (!title || !athlete || !/^[A-Z]{2}$/.test(country) ||
+  const { title, athlete, country, opponentCountry, category, status, year, starts, ends, result } = fields;
+  if (!title || !athlete || country !== 'MN' ||
       (opponentCountry && !/^[A-Z]{2}$/.test(opponentCountry)) ||
-      !['UFC', 'ONE', 'Boxing', 'Judo', 'Other'].includes(category) ||
+      !['UFC', 'ONE', 'Boxing', 'Judo', 'Wrestling', 'Basketball', 'Hockey', 'Other'].includes(category) ||
       !['upcoming', 'live', 'completed'].includes(status) ||
       (status === 'completed' && !result) ||
-      (starts.length !== 16 && status !== 'completed')) throw new Error();
+      (year && !/^20\d{2}$/.test(year)) ||
+      (year && starts && !starts.startsWith(year + '-')) ||
+      (!starts && !year && status === 'upcoming') ||
+      (status === 'live' && !starts)) throw new Error();
 
   if (starts) {
     const forms = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/;
     if (!forms.test(starts)) throw new Error();
     const date = new Date(starts.length === 10 ? starts + 'T00:00Z' : starts + ':00Z');
     if (date.toISOString().slice(0, starts.length) !== starts) throw new Error();
+  }
+
+  if (ends) {
+    if (!starts || !/^\d{4}-\d{2}-\d{2}$/.test(ends) || ends < starts.slice(0, 10) ||
+        new Date(ends + 'T00:00Z').toISOString().slice(0, 10) !== ends) throw new Error();
   }
 
   for (const name of ['poster', 'athleteImage', 'opponentImage', 'watch', 'source']) {
@@ -53,7 +69,7 @@ export default async function handler(request) {
     const store = getStore('mongolian-sports');
     if (request.method === 'GET') {
       const events = await store.get(key, options);
-      return respond({ events: events ?? initialEvents });
+      return respond({ events: mergeEvents(events) });
     }
     if (request.method !== 'POST') return respond({ error: 'Үйлдэл дэмжигдэхгүй.' }, 405);
 
@@ -80,7 +96,7 @@ export default async function handler(request) {
     const saved = { ...event, id: id || randomUUID(), revision: randomUUID() };
     for (let attempt = 0; attempt < 6; attempt += 1) {
       const current = await store.getWithMetadata(key, options);
-      const events = current?.data ?? initialEvents;
+      const events = mergeEvents(current?.data);
       const previous = events.find((item) => item.id === id);
       if (id && (!previous || (previous.revision ?? '') !== revision)) {
         return respond({ error: 'Бүртгэл шинэчлэгдсэн байна. Дахин сонгоод засна уу.' }, 409);

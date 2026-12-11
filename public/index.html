@@ -189,12 +189,25 @@
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="eventsTitle" class="text-2xl font-black tracking-tight text-white sm:text-3xl">Монгол тамирчдын тэмцээн</h2>
-          <p class="mt-1 text-xs text-zinc-400">Дамжуулалт, тэмцээний эхлэх цагийг Улаанбаатарын цагаар харуулав.</p>
+          <p class="mt-1 text-xs text-zinc-400">Монголын тамирчид, шигшээ багийн баталгаажсан олон улсын хуваарь. Цагийг Улаанбаатарын цагаар харуулав.</p>
         </div>
+      </div>
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+        <label class="flex items-center gap-2 text-xs font-semibold text-zinc-300">Он
+          <select id="eventYear" class="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white">
+            <option value="2027" selected>2027</option>
+            <option value="">Бүх он</option>
+          </select>
+        </label>
+        <a href="#athletes" class="text-sm font-bold text-amber-300 hover:underline">Тамирчдын үзүүлэлт ↓</a>
       </div>
       <div id="eventFilters" aria-label="Тэмцээн шүүх" class="my-4 flex flex-wrap items-center gap-2"></div>
       <p id="eventNotice" role="status" class="py-3 text-sm text-zinc-400">Тэмцээнүүдийг ачаалж байна…</p>
       <div id="eventCards" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <section id="athletes" aria-labelledby="athleteHeading" class="mt-10 scroll-mt-24 border-t border-zinc-800 pt-6">
+        <h2 id="athleteHeading" class="mb-4 text-2xl font-black text-white">Тамирчдын үзүүлэлт ба өмнөх тулаан</h2>
+        <div id="athleteCards" class="grid gap-4 sm:grid-cols-2"></div>
+      </section>
     </div>
   </section>
 
@@ -263,7 +276,7 @@
         <input name="title" type="text" maxlength="120" required class="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white">
       </label>
       <label class="text-xs text-zinc-300">Ангилал
-        <select name="category" class="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white"><option value="ONE">ONE</option><option value="UFC">UFC</option><option value="Boxing">Boxing</option><option value="Judo">Judo</option><option value="Other">Бусад</option></select>
+        <select name="category" class="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white"><option value="ONE">ONE</option><option value="UFC">UFC</option><option value="Boxing">Boxing</option><option value="Judo">Judo</option><option value="Wrestling">Чөлөөт бөх</option><option value="Basketball">Сагсан бөмбөг</option><option value="Hockey">Хоккей</option><option value="Other">Бусад</option></select>
       </label>
       <label class="text-xs text-zinc-300">Төлөв
         <select name="status" class="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white"><option value="upcoming">Товлогдсон</option><option value="live">LIVE</option><option value="completed">Дууссан</option></select>
@@ -283,6 +296,12 @@
       <label class="text-xs text-zinc-300">Огноо · Улаанбаатар
         <input name="date" type="date"  class="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white">
       </label>
+      <label class="text-xs text-zinc-300">Он · өдөр зарлаагүй бол
+        <input name="year" type="text" inputmode="numeric" maxlength="4" placeholder="2027" class="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white">
+      </label>
+      <label class="text-xs text-zinc-300">Дуусах огноо · үргэлжлэх тэмцээн
+        <input name="ends" type="date" class="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white">
+      </label>
       <label class="text-xs text-zinc-300">Эхлэх цаг · Улаанбаатар
         <input name="time" type="time"  class="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white">
       </label>
@@ -300,6 +319,9 @@
       </label>
       <label class="text-xs text-zinc-300">Албан ёсны эх сурвалжийн холбоос
         <input name="source" type="url" maxlength="2048" class="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white">
+      </label>
+      <label class="text-xs text-zinc-300 sm:col-span-2">Хуваарь, бүрэлдэхүүний тайлбар
+        <input name="details" type="text" maxlength="240" class="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white">
       </label>
       <label class="text-xs text-zinc-300 sm:col-span-2">Үр дүн
         <input name="result" type="text" maxlength="240" class="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white">

@@ -1,6 +1,8 @@
 const api = '/.netlify/functions/events';
 const byId = (id) => document.getElementById(id);
 const filters = byId('eventFilters');
+const yearSelect = byId('eventYear');
+const athleteCards = byId('athleteCards');
 const cards = byId('eventCards');
 const notice = byId('eventNotice');
 const dialog = byId('eventAdmin');
@@ -8,8 +10,8 @@ const form = byId('eventForm');
 const feedback = byId('eventAdminNotice');
 const save = byId('saveEvent');
 const editFields = ['title', 'category', 'status', 'athlete', 'country', 'opponent', 'opponentCountry',
-  'athleteImage', 'opponentImage', 'poster', 'watch', 'source', 'result'];
-const categories = { ONE: 'ONE', UFC: 'UFC', Boxing: 'Boxing', Judo: 'Judo', Other: 'Бусад' };
+  'athleteImage', 'opponentImage', 'poster', 'watch', 'source', 'result', 'year', 'ends', 'details'];
+const categories = { ONE: 'ONE', UFC: 'UFC', Boxing: 'Boxing', Judo: 'Judo', Wrestling: 'Чөлөөт бөх', Basketball: 'Сагсан бөмбөг', Hockey: 'Хоккей', Other: 'Бусад' };
 const states = { upcoming: 'Товлогдсон', live: '● LIVE', completed: 'Дууссан' };
 const dateFormat = new Intl.DateTimeFormat('mn-MN', {
   year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Ulaanbaatar'
@@ -17,6 +19,7 @@ const dateFormat = new Intl.DateTimeFormat('mn-MN', {
 let events;
 let category = '';
 let state = '';
+let year = '2027';
 let requestVersion = 0;
 let revision = '';
 
@@ -46,7 +49,18 @@ function filterGroup(options, label, change) {
 }
 
 filterGroup([['', 'Бүх спорт'], ...Object.entries(categories)], 'Спорт', (value) => { category = value; });
-filterGroup([['', 'Бүгд'], ['upcoming', 'Хуваарь'], ['live', 'LIVE'], ['completed', 'Үр дүн']], 'Төлөв', (value) => { state = value; });
+filterGroup([['', 'Бүгд'], ['upcoming', 'Хуваарь'], ['live', 'LIVE'], ['completed', 'Үр дүн']], 'Төлөв', (value) => {
+  state = value;
+  if (value !== yearSelect.dataset.state) {
+    year = value === 'completed' || value === 'live' ? '' : value === 'upcoming' ? '2027' : year;
+    yearSelect.value = year;
+    yearSelect.dataset.state = value;
+  }
+});
+yearSelect.addEventListener('change', () => {
+  year = yearSelect.value;
+  render();
+});
 
 function image(src, classes, alt) {
   const photo = node('img', classes);
@@ -87,6 +101,14 @@ function participant(name, country, portrait) {
 
 function updateCountdowns() {
   for (const element of cards.querySelectorAll('[data-start]')) {
+    if (element.dataset.dateOnly === 'yes') {
+      const todayInUlaanbaatar = Math.floor((Date.now() + 8 * 3600000) / 86400000);
+      const targetCalendarDay = Math.floor((Number(element.dataset.start) + 8 * 3600000) / 86400000);
+      const days = targetCalendarDay - todayInUlaanbaatar;
+      const label = days > 0 ? days + ' өдөр үлдлээ' : days === 0 ? 'Товлосон өдөр өнөөдөр' : 'Эхлэх тов өнгөрсөн';
+      if (element.textContent !== label) element.textContent = label;
+      continue;
+    }
     const seconds = Math.ceil((Number(element.dataset.start) - Date.now()) / 1000);
     if (seconds <= 0) {
       if (element.textContent !== 'Товлосон цаг болсон') element.textContent = 'Товлосон цаг болсон';
@@ -119,17 +141,23 @@ function eventCard(event) {
     const datetime = event.starts.length > 10;
     const date = new Date((datetime ? event.starts + ':00' : event.starts + 'T00:00:00') + '+08:00');
     const clock = datetime ? ' · ' + event.starts.slice(11, 16) : '';
-    const time = node('time', 'text-xs text-zinc-400', dateFormat.format(date) + clock);
+    const end = event.ends ? new Date(event.ends + 'T00:00:00+08:00') : null;
+    const range = end ? ' — ' + dateFormat.format(end) : '';
+    const time = node('time', 'text-xs text-zinc-400', dateFormat.format(date) + clock + range);
     time.dateTime = datetime ? event.starts + ':00+08:00' : event.starts;
     body.append(time);
-    if (datetime && event.status === 'upcoming') {
+    if (event.status === 'upcoming') {
       const countdown = node('div', 'text-sm font-extrabold tabular-nums text-amber-300');
       countdown.setAttribute('aria-label', 'Эхлэх хүртэлх хугацаа');
       countdown.setAttribute('role', 'timer');
       countdown.dataset.start = String(+date);
+      countdown.dataset.dateOnly = datetime ? 'no' : 'yes';
       body.append(countdown);
     }
+  } else if (event.status === 'upcoming') {
+    body.append(node('p', 'text-xs font-semibold text-amber-300', 'Огноо хүлээгдэж байна'));
   }
+  if (event.details) body.append(node('p', 'text-xs leading-relaxed text-zinc-400', event.details));
 
   const lineup = node('div', 'grid gap-2 border-t border-zinc-800 pt-3');
   lineup.append(participant(event.athlete, event.country, event.athleteImage));
@@ -163,16 +191,81 @@ function eventCard(event) {
   return article;
 }
 
+const profiles = [
+  { name: 'Б. Энх-Оргил', category: 'ONE', stats: 'ONE-д 7 ялалт, 2 ялагдал · 5 хугацаанаас өмнөх ялалт', source: 'https://www.onefc.com/athletes/enkh-orgil-baatarkhuu/' },
+  { name: 'Д. Батгэрэл', category: 'UFC', stats: 'Мэргэжлийн MMA · 12 ялалт, 5 ялагдал, 0 тэнцээ', source: 'https://www.ufc.com/athlete/batgerel-danaa' },
+  { name: 'Б. Баасанхүү', category: 'Judo', stats: '−48 кг · 2024 оны дэлхийн аварга, Парисын олимпын мөнгө', source: 'https://www.ijf.org/judoka/65319/overview' },
+  { name: 'Э. Цэндбаатар', category: 'Boxing', stats: 'Рио 2016 · 56 кг-ын шөвгийн найм', source: 'https://www.iba.sport/wp-content/uploads/2021/06/Boxing2016-Rio-2016-Olympic-Games-Results-Book.pdf#page=102' }
+];
+
+function eventYear(event) {
+  return event.starts?.slice(0, 4) || event.year || '';
+}
+
+let lastProfileEvents;
+function renderAthletes() {
+  if (lastProfileEvents === events) return;
+  lastProfileEvents = events;
+  const knownNames = new Set(profiles.map(({ name }) => name));
+  const others = new Map();
+  for (const record of events) {
+    if (record.country !== 'MN' || record.status !== 'completed' || knownNames.has(record.athlete)) continue;
+    if (!others.has(record.athlete)) {
+      others.set(record.athlete, { name: record.athlete, category: record.category });
+    }
+  }
+  athleteCards.replaceChildren(...[...profiles, ...others.values()].map((profile) => {
+    const records = events.filter((event) => event.country === 'MN' && event.athlete === profile.name);
+    const history = records.filter((event) => event.status === 'completed')
+      .sort((a, b) => (b.starts || '').localeCompare(a.starts || ''));
+    const card = node('article', 'rounded-2xl border border-zinc-800 bg-zinc-900/75 p-4');
+    card.append(participant(profile.name, 'MN', records.find((event) => event.athleteImage)?.athleteImage));
+    if (profile.stats) {
+      card.append(node('p', 'mt-3 text-sm font-semibold text-amber-200', profile.stats));
+    }
+    const details = node('details', 'mt-3 border-t border-zinc-800 pt-3');
+    details.append(node('summary', 'cursor-pointer text-sm font-semibold text-white', 'Бүртгэгдсэн үр дүн · ' + history.length));
+    const list = node('ul', 'mt-2 space-y-2');
+    for (const event of history) {
+      const item = node('li', 'rounded-lg bg-zinc-950/70 p-2.5 text-xs text-zinc-300');
+      const title = event.title + (event.opponent ? ' · ' + event.opponent : '');
+      item.append(node('p', 'font-semibold text-white', title));
+      if (event.starts) item.append(node('p', 'mt-0.5 text-zinc-400', event.starts.slice(0, 10)));
+      item.append(node('p', 'mt-1', event.result));
+      list.append(item);
+    }
+    details.append(list);
+    if (profile.source) {
+      const source = node('a', 'mt-3 inline-block text-xs font-semibold text-amber-300 hover:underline', 'Албан ёсны дэлгэрэнгүй ↗');
+      source.href = profile.source;
+      source.target = '_blank';
+      source.rel = 'noopener noreferrer';
+      details.append(source);
+    }
+    card.append(details);
+    return card;
+  }));
+}
+
 function render() {
   if (!events) return;
   const rank = { live: 0, upcoming: 1, completed: 2 };
-  const visible = events.filter((event) => (!category || event.category === category) && (!state || event.status === state));
+  const options = [...new Set(['2027', ...events.map(eventYear).filter(Boolean)])].sort().reverse();
+  if (yearSelect.options.length !== options.length + 1 ||
+      options.some((value, i) => yearSelect.options[i]?.value !== value)) {
+    yearSelect.replaceChildren(...options.map((value) => new Option(value, value)), new Option('Бүх он', ''));
+    yearSelect.value = year;
+  }
+  const visible = events.filter((event) =>
+    event.country === 'MN' && (!category || event.category === category) &&
+    (!state || event.status === state) && (!year || eventYear(event) === year));
   visible.sort((a, b) => rank[a.status] - rank[b.status] ||
-    (a.status === 'upcoming' ? a.starts.localeCompare(b.starts) : b.starts.localeCompare(a.starts)));
+    (a.status === 'upcoming' ? (a.starts || '9999').localeCompare(b.starts || '9999') : b.starts.localeCompare(a.starts)));
   cards.replaceChildren(...visible.map(eventCard));
   notice.hidden = visible.length > 0;
   notice.textContent = 'Энэ сонголтод тэмцээн бүртгэгдээгүй байна.';
   updateCountdowns();
+  renderAthletes();
 }
 
 async function refresh() {
@@ -233,8 +326,8 @@ form.addEventListener('submit', async (event) => {
   record.country = record.country.toUpperCase();
   record.opponentCountry = record.opponentCountry.toUpperCase();
   record.starts = date && time ? date + 'T' + time : date;
-  if (record.status === 'upcoming' && !time) {
-    feedback.textContent = 'Тоолуур харуулахын тулд эхлэх цагийг оруулна уу.';
+  if (record.status === 'upcoming' && !date && !record.year) {
+    feedback.textContent = 'Эхлэх огноо эсвэл тэмцээний оныг оруулна уу.';
     return;
   }
   save.disabled = true;
