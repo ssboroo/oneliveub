@@ -3,3 +3,17 @@
 
 [functions]
   directory = "netlify/functions"
+
+[functions."official-sync"]
+  schedule = "*/30 * * * *"
+  included_files = ["netlify/data/official-initial.json", "public/athletes-data.json"]
+
+[functions."official"]
+  included_files = ["netlify/data/official-initial.json", "public/athletes-data.json"]
+
+[functions."events"]
+  included_files = ["netlify/data/official-initial.json", "public/athletes-data.json"]
+
+[functions."reminders-send"]
+  schedule = "*/5 * * * *"
+  included_files = ["netlify/data/official-initial.json", "public/athletes-data.json"]

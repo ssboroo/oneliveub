@@ -41,11 +41,12 @@
       </a>
       <nav aria-label="Үндсэн цэс" class="rainy-navlinks">
         <a class="active" href="#top"><span aria-hidden="true">⌂</span> Нүүр</a>
-        <a href="/athletes.html"><span aria-hidden="true">▥</span> Статистик</a>
+        <a href="#athletes"><span aria-hidden="true">▥</span> Тамирчид</a>
         <a href="#rankings"><span aria-hidden="true">♜</span> Чансаа</a>
         <a href="#events"><span aria-hidden="true">▦</span> Хуваарь</a>
         <a href="#watch" class="rainy-nav-live" aria-controls="watch"><span aria-hidden="true">◉</span> Live</a>
         <a href="#news"><span aria-hidden="true">▤</span> Мэдээ</a>
+        <a href="#videos"><span aria-hidden="true">▶</span> Видео</a>
       </nav>
       <form class="rainy-search" action="/athletes.html">
         <label class="rainy-sr" for="rainySearch">Тамирчин хайх</label>
@@ -120,6 +121,13 @@
           </form>
         </section>
       </section>
+      <div class="rainy-live-sources" aria-label="Албан ёсны дамжуулалтын сувгууд">
+        <a href="https://www.ufc.com/events" target="_blank" rel="noopener noreferrer">UFC</a>
+        <a href="https://watch.onefc.com/" target="_blank" rel="noopener noreferrer">ONE / MMA</a>
+        <a href="https://www.youtube.com/@officialworldboxing" target="_blank" rel="noopener noreferrer">Бокс</a>
+        <a href="https://judotv.com/" target="_blank" rel="noopener noreferrer">Жүдо</a>
+        <a href="https://uww.org/events" target="_blank" rel="noopener noreferrer">Чөлөөт бөх</a>
+      </div>
     </section>
 
     <section class="rainy-hero" aria-labelledby="rainyTitle">
@@ -172,7 +180,7 @@
             <img src="/rainy/one-news.webp" alt="Б. Энх-Оргил ONE Fight Night 38 тэмцээнд">
             <div><span>МОНГОЛ СПОРТ</span><h3>Б. Энх-Оргил ONE-ийн дэлхийн аварга болсон тулаан</h3><small>ONE Championship · 2025.12.06</small></div>
           </a>
-          <div class="rainy-headlines">
+          <div class="rainy-headlines" id="officialHeadlines">
             <a href="https://www.ijf.org/news/show/48-kg-tsunoda-takes-the-biggest-prize-of-all" target="_blank" rel="noopener noreferrer"><img src="/rainy/ijf-65319.webp" alt=""><span>Б. Баасанхүүгийн олимпын мөнгөн медаль<small>IJF · Парис 2024</small></span></a>
             <a href="https://uww.org/articles/ranking-series-hosts-2027-zagreb-coralville-ulaanbaatar" target="_blank" rel="noopener noreferrer"><img src="/rainy/uww-tulga.webp" alt=""><span>Улаанбаатар 2027 оны UWW Ranking Series-ийг зохион байгуулна<small>United World Wrestling</small></span></a>
             <a href="https://about.fiba.basketball/en/news/mongolia-to-host-fiba-3x3-asia-cup-2027" target="_blank" rel="noopener noreferrer"><img src="/rainy/khulan.webp" alt=""><span>FIBA 3×3 Азийн цом Монголд болно<small>FIBA · 2027 оны хуваарь</small></span></a>
@@ -180,7 +188,7 @@
         </div>
       </section>
 
-      <section class="rainy-panel rainy-video" aria-labelledby="rainyVideoTitle">
+      <section id="videos" class="rainy-panel rainy-video" aria-labelledby="rainyVideoTitle">
         <div class="rainy-panel-heading">
           <h2 id="rainyVideoTitle">▶ Видео</h2><a href="#watch">Тоглуулагч →</a>
         </div>
@@ -188,6 +196,7 @@
           <img src="/rainy/one-news.webp" alt="Б. Энх-Оргилын аваргын тулааны бичлэг">
           <span class="rainy-play" aria-hidden="true">▶</span><strong>Б. Энх-Оргилын ялалтын мөч</strong>
         </a>
+        <div class="rainy-video-sources"><a href="https://www.onefc.com/videos/" target="_blank" rel="noopener noreferrer">Тулаан, тойм ↗</a><a href="https://judotv.com/" target="_blank" rel="noopener noreferrer">Жүдогийн бичлэг ↗</a></div>
       </section>
 
       <aside class="rainy-panel rainy-promo">
@@ -199,7 +208,7 @@
     <div class="border-t border-zinc-800 pt-6">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 id="eventsTitle" class="text-2xl font-black tracking-tight text-white sm:text-3xl">Монгол тамирчдын тэмцээн</h2>
+          <h2 id="eventsTitle" class="text-2xl font-black tracking-tight text-white sm:text-3xl">Удахгүй болох тэмцээнүүд</h2>
           <p class="mt-1 text-xs text-zinc-400">Монголын тамирчид, шигшээ багийн баталгаажсан олон улсын хуваарь. Цагийг Улаанбаатарын цагаар харуулав.</p>
         </div>
       </div>
@@ -211,6 +220,10 @@
           </select>
         </label>
         <a href="#athletes" class="text-sm font-bold text-sky-300 hover:underline">Тамирчдын үзүүлэлт ↓</a>
+      </div>
+      <div class="rainy-notifications">
+        <button type="button" id="enableReminders" class="rainy-button">Тэмцээний мэдэгдэл авах</button>
+        <p id="reminderFeedback" role="status"></p>
       </div>
       <div id="eventFilters" aria-label="Тэмцээн шүүх" class="my-4 flex flex-wrap items-center gap-2"></div>
       <p id="eventNotice" role="status" class="py-3 text-sm text-zinc-400">Тэмцээнүүдийг ачаалж байна…</p>
@@ -334,5 +347,6 @@
   <script type="module" src="/events.mjs"></script>
   <script type="module" src="/rainy.mjs"></script>
   <script type="module" src="/donation.mjs"></script>
+  <script type="module" src="/reminders.mjs"></script>
 </body>
 </html>

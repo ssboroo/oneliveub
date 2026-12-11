@@ -106,3 +106,16 @@ body{background:radial-gradient(ellipse at 100% 10%,#122f5b,transparent 38%),var
 .rainy-schedule-row.has-poster{grid-template-columns:44px 48px minmax(0,1fr) auto}
 .rainy-schedule-thumb{width:44px;height:32px;border-radius:5px;object-fit:cover;background:#182943}
 @media(max-width:540px){.rainy-search{display:none}.sign-in{margin-left:auto}.rainy-watch-heading #ubClock{display:none}}
+
+#athletes,#videos{scroll-margin-top:96px}
+.rainy-live-sources,.rainy-video-sources,.rainy-notifications{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.rainy-live-sources{max-width:1152px;margin:0 auto;padding:0 12px 13px}
+.rainy-video-sources{padding:0 10px 12px}
+.rainy-live-sources a,.rainy-video-sources a{padding:5px 8px;border-radius:7px;border:1px solid #35587b;color:#9edaff;font-size:11px}
+.rainy-live-sources a:hover,.rainy-video-sources a:hover{background:#142f4d}
+.rainy-notifications{margin-top:12px}
+.rainy-notifications p{color:#a8c1e0;font-size:12px}
+.rainy-notifications button:disabled{opacity:.55}
+.rainy-headlines .official-headline{display:block;border-bottom:1px solid #263b54;padding:5px 0;min-height:0}
+.rainy-headlines .official-headline strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.rainy-headlines .official-headline small{margin-bottom:3px}

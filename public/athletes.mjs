@@ -153,6 +153,7 @@ function updateTimers() {
 
 function matches(event, athlete) {
   if (event.country !== 'MN') return false;
+  if (event.athleteId) return event.athleteId === athlete.id;
   return [athlete.name, athlete.latin, ...(athlete.aliases ?? [])]
     .some((name) => normalize(name) === normalize(event.athlete ?? ''));
 }
@@ -362,9 +363,24 @@ async function loadCalendar() {
 }
 
 try {
-  const response = await fetch('/athletes-data.json', { signal: AbortSignal.timeout(8000) });
+  const [response, official] = await Promise.all([
+    fetch('/athletes-data.json', { signal: AbortSignal.timeout(8000) }),
+    fetch('/.netlify/functions/official', { signal: AbortSignal.timeout(4000) })
+      .then((item) => item.ok ? item.json() : null).catch(() => null)
+  ]);
   if (!response.ok) throw new Error();
   athletes = await response.json();
+  const record = official?.record;
+  const person = athletes.find((athlete) => athlete.id === record?.id);
+  if (person && Number.isInteger(record.wins) && Number.isInteger(record.losses)) {
+    person.stats = person.stats.map(([label, value]) => {
+      if (label.includes('ялалт/ялагдал')) return [label, record.wins + '–' + record.losses];
+      if (label === 'Хугацаанаас өмнө дуусгасан ялалт' && Number.isInteger(record.finishes)) {
+        return [label, String(record.finishes)];
+      }
+      return [label, value];
+    });
+  }
   const sports = [...new Set(athletes.map((athlete) => athlete.sport))].sort((a, b) => a.localeCompare(b, 'mn'));
   sport.append(...sports.map((label) => new Option(label, label)));
   renderDirectory();

@@ -1,3 +1,4 @@
+import { readOfficial, withOfficialEvents } from '../lib/official.mjs';
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 import { getStore } from '@netlify/blobs';
 import { initialEvents } from '../data/initial-events.mjs';
@@ -68,8 +69,8 @@ export default async function handler(request) {
   try {
     const store = getStore('mongolian-sports');
     if (request.method === 'GET') {
-      const events = await store.get(key, options);
-      return respond({ events: mergeEvents(events) });
+      const [events, official] = await Promise.all([store.get(key, options), readOfficial()]);
+      return respond({ events: withOfficialEvents(mergeEvents(events), official) });
     }
     if (request.method !== 'POST') return respond({ error: 'Үйлдэл дэмжигдэхгүй.' }, 405);
 
@@ -94,16 +95,17 @@ export default async function handler(request) {
     }
 
     const saved = { ...event, id: id || randomUUID(), revision: randomUUID() };
+    const official = await readOfficial();
     for (let attempt = 0; attempt < 6; attempt += 1) {
       const current = await store.getWithMetadata(key, options);
       const events = mergeEvents(current?.data);
-      const previous = events.find((item) => item.id === id);
+      const previous = withOfficialEvents(events, official).find((item) => item.id === id);
       if (id && (!previous || (previous.revision ?? '') !== revision)) {
         return respond({ error: 'Бүртгэл шинэчлэгдсэн байна. Дахин сонгоод засна уу.' }, 409);
       }
-      const next = id ? events.map((item) => item.id === id ? saved : item) : [...events, saved];
+      const next = [...events.filter((item) => item.id !== saved.id), saved];
       const condition = current ? { onlyIfMatch: current.etag } : { onlyIfNew: true };
-      if ((await store.setJSON(key, next, condition)).modified) return respond({ events: next });
+      if ((await store.setJSON(key, next, condition)).modified) return respond({ events: withOfficialEvents(next, official) });
     }
     return respond({ error: 'Түр хүлээгээд дахин хадгална уу.' }, 503);
   } catch (error) {

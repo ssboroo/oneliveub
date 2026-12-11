@@ -196,7 +196,7 @@ function eventCard(event) {
 }
 
 const profiles = [
-  { name: 'Б. Энх-Оргил', category: 'ONE', stats: 'ONE-д 7 ялалт, 2 ялагдал · 5 хугацаанаас өмнөх ялалт', source: 'https://www.onefc.com/athletes/enkh-orgil-baatarkhuu/' },
+  { name: 'Б. Энх-Оргил', category: 'ONE', stats: 'ONE Championship · Албан ёсны статистик', source: 'https://www.onefc.com/athletes/enkh-orgil-baatarkhuu/' },
   { name: 'Д. Батгэрэл', category: 'UFC', stats: 'Мэргэжлийн MMA · 12 ялалт, 5 ялагдал, 0 тэнцээ', source: 'https://www.ufc.com/athlete/batgerel-danaa' },
   { name: 'Б. Баасанхүү', category: 'Judo', stats: '−48 кг · 2024 оны дэлхийн аварга, Парисын олимпын мөнгө', source: 'https://www.ijf.org/judoka/65319/overview' },
   { name: 'Э. Цэндбаатар', category: 'Boxing', stats: 'Рио 2016 · 56 кг-ын шөвгийн найм', source: 'https://www.iba.sport/wp-content/uploads/2021/06/Boxing2016-Rio-2016-Olympic-Games-Results-Book.pdf#page=102' }

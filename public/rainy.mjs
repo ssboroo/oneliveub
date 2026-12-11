@@ -99,3 +99,31 @@ async function loadRanks() {
 loadSchedule();
 loadRanks();
 setInterval(() => { if (!document.hidden) loadSchedule(); }, 60000);
+
+async function loadOfficialNews() {
+  const container = byId('officialHeadlines');
+  try {
+    const response = await fetch('/.netlify/functions/official', { signal: AbortSignal.timeout(6000) });
+    if (!response.ok) return;
+    const { news } = await response.json();
+    if (!news.length) return;
+    const date = new Intl.DateTimeFormat('mn-MN', { dateStyle:'medium', timeZone:'Asia/Ulaanbaatar' });
+    const stories = news.slice(0, 3).map((item) => {
+      const link = node('a', 'official-headline');
+      link.href = item.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      const label = node('span', '');
+      label.append(node('strong', '', item.title),
+        node('small', '', item.source + ' · ' + date.format(new Date(item.published))));
+      link.append(label);
+      return link;
+    });
+    for (const existing of container.querySelectorAll('.official-headline')) existing.remove();
+    container.prepend(...stories);
+  } catch {
+    // The source links already shown on the page remain available.
+  }
+}
+loadOfficialNews();
+setInterval(() => { if (!document.hidden) loadOfficialNews(); }, 300000);
