@@ -1,10 +1,10 @@
+import { categories } from './event-categories.mjs';
 import { portrait as athletePortrait } from './portraits.mjs';
 import { createCountdown, updateCountdowns } from './countdown.mjs';
 import { eventPoster } from './event-posters.mjs';
 
 const api = '/.netlify/functions/events';
 const byId = (id) => document.getElementById(id);
-const filters = byId('eventFilters');
 const yearSelect = byId('eventYear');
 const athleteCards = byId('athleteCards');
 const featured = byId('featuredEvent');
@@ -16,7 +16,6 @@ const feedback = byId('eventAdminNotice');
 const save = byId('saveEvent');
 const editFields = ['title', 'category', 'status', 'athlete', 'country', 'opponent', 'opponentCountry',
   'athleteImage', 'opponentImage', 'poster', 'watch', 'source', 'result', 'year', 'ends', 'details'];
-const categories = { ONE: 'ONE', UFC: 'UFC', Boxing: 'Boxing', Judo: 'Judo', Wrestling: 'Чөлөөт бөх', Basketball: 'Сагсан бөмбөг', Hockey: 'Хоккей', Other: 'Бусад' };
 const states = { upcoming: 'Товлогдсон', live: '● LIVE', completed: 'Дууссан' };
 const dateFormat = new Intl.DateTimeFormat('mn-MN', {
   year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Ulaanbaatar'
@@ -34,25 +33,18 @@ function node(tag, classes, text) {
   return element;
 }
 
-function filterGroup(options, label, change) {
-  const group = node('div', 'flex flex-wrap gap-1.5');
-  group.setAttribute('role', 'group');
-  group.setAttribute('aria-label', label);
-  for (const [value, title] of options) {
-    const button = node('button', 'event-filter rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-zinc-200', title);
-    button.type = 'button';
-    button.setAttribute('aria-pressed', String(!value));
-    button.addEventListener('click', () => {
-      for (const sibling of group.children) sibling.setAttribute('aria-pressed', String(sibling === button));
-      change(value);
-      render();
-    });
-    group.append(button);
-  }
-  filters.append(group);
-}
+const sportSelect = byId('eventSport');
+sportSelect.replaceChildren(new Option('Бүх спорт', ''), ...Object.entries(categories)
+  .map(([value, title]) => new Option(title, value)));
+sportSelect.addEventListener('change', () => {
+  category = sportSelect.value;
+  render();
+});
+form.elements.category.replaceChildren(...Object.entries(categories)
+  .map(([value, title]) => new Option(title, value)));
+const includePast = byId('includePastEvents');
+includePast.addEventListener('change', render);
 
-filterGroup([['', 'Бүх спорт'], ...Object.entries(categories)], 'Спорт', (value) => { category = value; });
 yearSelect.addEventListener('change', () => {
   year = yearSelect.value;
   render();
@@ -107,8 +99,9 @@ function eventCard(event, featuredCard = false) {
     if (artwork.credit) cover.append(node('span', 'event-art-credit', artwork.credit));
   }
   const badges = node('div', 'event-badges');
-  const status = node('span', '', states[event.status]);
-  status.dataset.state = event.status;
+  const state = event.status === 'upcoming' && !remainingEvent(event, Date.now()) ? 'completed' : event.status;
+  const status = node('span', '', state === 'upcoming' && !event.starts ? 'Тов хүлээгдэж байна' : states[state]);
+  status.dataset.state = state;
   badges.append(node('span', '', categories[event.category]), status);
   cover.append(badges);
   const body = node('div', 'event-card-body flex flex-1 flex-col gap-3 p-4');
@@ -119,11 +112,11 @@ function eventCard(event, featuredCard = false) {
     const date = new Date((datetime ? event.starts + ':00' : event.starts + 'T00:00:00') + '+08:00');
     const clock = datetime ? ' · ' + event.starts.slice(11, 16) : '';
     const end = event.ends ? new Date(event.ends + 'T00:00:00+08:00') : null;
-    const range = end ? ' — ' + dateFormat.format(end) : '';
+    const range = end && event.ends !== event.starts ? ' — ' + dateFormat.format(end) : '';
     const time = node('time', 'text-xs text-zinc-400', dateFormat.format(date) + clock + range);
     time.dateTime = datetime ? event.starts + ':00+08:00' : event.starts;
     body.append(time);
-    if (event.status === 'upcoming') {
+    if (state === 'upcoming') {
       const countdown = createCountdown(event.starts);
       if (countdown) {
         const label = event.session || (datetime ? 'Эхлэх хүртэл' : 'Эхлэх цаг зарлагдаагүй');
@@ -133,10 +126,15 @@ function eventCard(event, featuredCard = false) {
   } else if (event.status === 'upcoming') {
     body.append(node('p', 'text-xs font-semibold text-sky-300', 'Огноо хүлээгдэж байна'));
   }
+  if (event.period || event.location) body.append(node('p', 'text-xs text-sky-200', event.period || event.location));
   if (event.details) body.append(node('p', 'text-xs leading-relaxed text-zinc-400', event.details));
 
   const lineup = node('div', 'grid gap-2 border-t border-zinc-800 pt-3');
-  lineup.append(participant(event.athlete, event.country, event.athleteImage));
+  if (event.participation === 'pending') {
+    lineup.append(node('p', 'text-xs text-zinc-300', 'Монголын оролцоо баталгаажаагүй'));
+  } else {
+    lineup.append(participant(event.athlete, event.country, event.athleteImage));
+  }
   if (event.opponent) lineup.append(participant(event.opponent, event.opponentCountry, event.opponentImage));
   body.append(lineup);
   if (event.result) body.append(node('p', 'rounded-lg bg-emerald-950/55 px-3 py-2 text-sm font-semibold text-emerald-200', event.result));
@@ -205,7 +203,11 @@ async function loadAthletePreview() {
 function render() {
   if (!events) return;
   const now = Date.now();
-  const upcoming = events.filter((event) => event.country === 'MN' && remainingEvent(event, now));
+  const upcoming = events.filter((event) => event.country === 'MN' && (
+    remainingEvent(event, now) || (includePast.checked &&
+      (event.starts?.slice(0, 7) === '2026-12' || event.ends?.slice(0, 7) === '2026-12' ||
+        eventYear(event) === '2027'))
+  ));
   const options = [...new Set(upcoming.map(eventYear).filter(Boolean))].sort().reverse();
   if (yearSelect.options.length !== options.length + 1 ||
       options.some((value, i) => yearSelect.options[i]?.value !== value)) {
@@ -216,11 +218,11 @@ function render() {
   const visible = upcoming.filter((event) => (!category || event.category === category) && (!year || eventYear(event) === year));
   visible.sort((a, b) => Number(b.status === 'live') - Number(a.status === 'live') ||
     (a.starts || '9999').localeCompare(b.starts || '9999'));
-  const first = visible.find((event) => event.starts);
+  const first = visible.find((event) => event.starts && remainingEvent(event, now) && event.participation !== 'pending');
   featured.replaceChildren(...(first ? [eventCard(first, true)] : []));
   cards.replaceChildren(...visible.filter((event) => event !== first).map((event) => eventCard(event)));
   notice.hidden = visible.length > 0;
-  notice.textContent = 'Энэ сонголтод баталгаатай тов бүртгэгдээгүй байна.';
+  notice.textContent = 'Энэ сонголтод тэмцээн бүртгэгдээгүй байна.';
   updateCountdowns(document);
 }
 
@@ -251,8 +253,8 @@ function selectEvent(id) {
     form.elements[field].value = selected?.[field] ?? (field === 'country' ? 'MN' :
       field === 'category' ? 'ONE' : field === 'status' ? 'upcoming' : '');
   }
-  form.elements.date.value = selected?.starts.slice(0, 10) ?? '';
-  form.elements.time.value = selected?.starts.slice(11) ?? '';
+  form.elements.date.value = selected?.starts?.slice(0, 10) ?? '';
+  form.elements.time.value = selected?.starts?.slice(11) ?? '';
   revision = selected?.revision ?? '';
 }
 

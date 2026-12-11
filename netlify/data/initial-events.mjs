@@ -1,6 +1,9 @@
+import { expandedCalendar } from './calendar-expansion.mjs';
+
 const enkhOrgil = 'https://cdn.onefc.com/wp-content/uploads/2023/04/Enkh-Orgil_Baatarkhuu-Hero-1200x1165-1.png';
 
 export const initialEvents = [
+  ...expandedCalendar,
   ...[
     ['18', 'I өдөр', 'Б. Сүхбат, Т. Ариунзаяа, М. Нандин-Эрдэнэ, Б. Уранзаяа зэрэг тамирчид бүртгэлтэй.', ['ijf-25494', 'ijf-49344', 'ijf-49343', 'ijf-69411']],
     ['19', 'II өдөр', 'Л. Энхрийлэн, Б. Ганхайч нар бүртгэлтэй.', ['ijf-25493', 'ijf-8325']],

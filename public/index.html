@@ -154,7 +154,7 @@
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="eventsTitle" class="text-2xl font-black tracking-tight text-white sm:text-3xl">Удахгүй болох тэмцээнүүд</h2>
-          <p class="mt-1 text-xs text-zinc-400">Монголын тамирчин, шигшээ багийн баталгаажсан тов · Улаанбаатарын цаг</p>
+          <p class="mt-1 text-xs text-zinc-400">2026 оны 12 сар, 2027 оны хуваарь · Улаанбаатарын цаг</p>
         </div>
       </div>
       <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
@@ -170,7 +170,12 @@
         <button type="button" id="enableReminders" class="rainy-button">Тэмцээний мэдэгдэл авах</button>
         <p id="reminderFeedback" role="status"></p>
       </div>
-      <div id="eventFilters" aria-label="Тэмцээн шүүх" class="my-4 flex flex-wrap items-center gap-2"></div>
+      <div class="my-4 flex flex-wrap items-center gap-4">
+        <label class="flex items-center gap-2 text-sm">Спорт
+          <select id="eventSport" class="rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-white"></select>
+        </label>
+        <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="includePastEvents"> Өнгөрсөн тэмцээн харуулах</label>
+      </div>
       <p id="eventNotice" role="status" class="py-3 text-sm text-zinc-400">Тэмцээнүүдийг ачаалж байна…</p>
       <div id="featuredEvent"></div>
       <div id="eventCards" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>

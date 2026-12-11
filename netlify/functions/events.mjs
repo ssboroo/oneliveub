@@ -1,3 +1,4 @@
+import { categories } from '../../public/event-categories.mjs';
 import { readOfficial, withOfficialEvents } from '../lib/official.mjs';
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 import { getStore } from '@netlify/blobs';
@@ -30,7 +31,7 @@ function readEvent(data) {
   const { title, athlete, country, opponentCountry, category, status, year, starts, ends, result } = fields;
   if (!title || !athlete || country !== 'MN' ||
       (opponentCountry && !/^[A-Z]{2}$/.test(opponentCountry)) ||
-      !['UFC', 'ONE', 'Boxing', 'Judo', 'Wrestling', 'Basketball', 'Hockey', 'Other'].includes(category) ||
+      !Object.hasOwn(categories, category) ||
       !['upcoming', 'live', 'completed'].includes(status) ||
       (status === 'completed' && !result) ||
       (year && !/^20\d{2}$/.test(year)) ||
