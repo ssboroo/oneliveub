@@ -1,3 +1,4 @@
+import { portrait as athletePortrait } from './portraits.mjs';
 import { createCountdown, updateCountdowns } from './countdown.mjs';
 import { eventPoster } from './event-posters.mjs';
 
@@ -188,7 +189,7 @@ async function loadAthletePreview() {
     athleteCards.replaceChildren(...athletes.slice(0, 8).map((athlete) => {
       const card = node('a', 'focus-athlete-card');
       card.href = '/athletes.html#' + athlete.id;
-      const photo = image(athlete.photo, '', athlete.name);
+      const photo = athletePortrait(athlete);
       const info = node('div', '');
       info.append(node('h3', '', athlete.name), node('p', '', athlete.sport));
       if (athlete.rank) info.append(node('strong', '', '#' + athlete.rank.position + ' · ' + (athlete.rank.authority || athlete.authority)));

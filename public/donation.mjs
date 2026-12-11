@@ -4,6 +4,8 @@ const accountField = byId('donationAccount');
 const details = byId('donationDetails');
 const feedback = byId('donationStatus');
 const copy = byId('copyDonation');
+const liveDonation = byId('liveDonation');
+const liveStatus = byId('liveDonationStatus');
 let request;
 
 async function loadDonation() {
@@ -17,18 +19,35 @@ async function loadDonation() {
     }
     accountField.value = account;
     details.hidden = false;
+    byId('liveDonationAccount').textContent = account;
+    liveDonation.hidden = false;
     feedback.textContent = '';
   } catch {
     feedback.textContent = 'Дансны мэдээллийг ачаалж чадсангүй. Дахин нээгээд оролдоно уу.';
   }
 }
 
-byId('openDonation').addEventListener('click', () => {
-  if (!dialog.open) dialog.showModal();
+function fetchDonation() {
   if (accountField.value) return;
   feedback.textContent = 'Дансны мэдээллийг ачаалж байна…';
   request ??= loadDonation().finally(() => { request = undefined; });
+}
+
+function openDonation() {
+  if (!dialog.open) dialog.showModal();
+  fetchDonation();
+}
+
+byId('openDonation').addEventListener('click', openDonation);
+liveDonation.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(accountField.value);
+    liveStatus.textContent = 'Хуулагдлаа';
+  } catch {
+    openDonation();
+  }
 });
+fetchDonation();
 
 byId('closeDonation').addEventListener('click', () => dialog.close());
 copy.addEventListener('click', async () => {

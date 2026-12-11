@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="/events.css">
   <link rel="stylesheet" href="/countdown.css">
   <link rel="stylesheet" href="/rainy.css">
+  <link rel="stylesheet" href="/portraits.css">
   <style>
     body {
       font-family: 'Inter', sans-serif;
@@ -65,6 +66,12 @@
 
           <!-- Video Player Wrapper -->
           <div id="playerContainer" class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl">
+
+            <button id="liveDonation" type="button" class="live-donation" hidden aria-label="Дэмжлэгийн данс хуулах">
+              <span>☕ ХААН Банк</span>
+              <strong id="liveDonationAccount"></strong>
+              <span id="liveDonationStatus" aria-live="polite"></span>
+            </button>
 
             <!-- Iframe Player (YouTube / Facebook / Web Embed) -->
             <iframe

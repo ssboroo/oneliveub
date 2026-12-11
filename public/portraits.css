@@ -1,0 +1,27 @@
+.athlete-portrait {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #132845;
+  color: #d4e7fb;
+  font-size: 2rem;
+  font-weight: 900;
+}
+.athlete-portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+.athlete-portrait--tile img {
+  inset: var(--portrait-y) auto auto var(--portrait-x);
+  width: 300%;
+  height: 300%;
+  max-width: none;
+  object-fit: fill;
+}

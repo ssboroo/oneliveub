@@ -76,10 +76,8 @@ h2 { font-size: clamp(1.4rem, 3vw, 2.15rem); letter-spacing: -.045em; }
 .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .card { display: flex; flex-direction: column; min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 15px; overflow: hidden; transition: border-color .18s, transform .18s; }
 .card:hover { border-color: #428ed7; transform: translateY(-3px); }
-.card-photo { position: relative; isolation: isolate; aspect-ratio: 1.25; background: #162a44; overflow: hidden; }
+.card-photo { position: relative; isolation: isolate; background: #162a44; overflow: hidden; }
 .card-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #071322cf 1%, transparent 48%); pointer-events: none; }
-.card-photo img, .card-photo .initials { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
-.initials { display: grid; place-content: center; background: #173454; color: #d4e7fb; font-weight: 900; font-size: 2rem; }
 .tag, .portrait-credit {
   position: absolute;
   z-index: 1;
@@ -107,13 +105,10 @@ h2 { font-size: clamp(1.4rem, 3vw, 2.15rem); letter-spacing: -.045em; }
 dialog { width: min(900px, calc(100% - 24px)); max-height: 94dvh; padding: 0; background: #0b1728; color: var(--ink); border: 1px solid #35547a; border-radius: 17px; }
 dialog::backdrop { background: #000c; backdrop-filter: blur(4px); }
 .close { position: absolute; right: 10px; top: 10px; z-index: 3; background: #071222; color: white; border: 1px solid #56779d; border-radius: 8px; width: 39px; height: 39px; cursor: pointer; font-size: 1.45rem; }
-.detail-head { position: relative; isolation: isolate; min-height: 250px; display: grid; align-items: end; overflow: hidden; background: #0d213e; }
-.profile-identity { position: relative; z-index: 2; padding: 36px 24px 22px; max-width: 56%; }
+.detail-head { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) minmax(105px, min(34%, 220px)); align-items: center; gap: 12px; padding: 14px; overflow: hidden; background: #0d213e; }
+.profile-identity { position: relative; z-index: 2; padding: 36px 24px 22px; min-width: 0; overflow-wrap: anywhere; }
 .profile-kicker { color: #8acfff; font-size: .76rem; font-weight: 820; letter-spacing: .035em; }
 .detail-head h2 { font-size: clamp(1.8rem, 5vw, 3.4rem); margin: .2rem 0; line-height: 1.02; }
-.profile-photo { position: absolute; inset: 0 0 0 36%; background: #142b4c; }
-.profile-photo img, .profile-photo .initials { width: 100%; height: 100%; object-fit: cover; object-position: center 32%; }
-.profile-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0d213e 1%, #0d213e85 22%, transparent 52%), linear-gradient(0deg, #0b1728a9, transparent 53%); pointer-events: none; }
 .profile-sources { display: flex; flex-wrap: wrap; gap: 5px 14px; margin-top: 12px; }
 .profile-sources a { font-size: .78rem; }
 .profile-tabs { display: flex; gap: 9px; padding: 12px 20px; border-bottom: 1px solid var(--border); }
@@ -148,29 +143,6 @@ dialog::backdrop { background: #000c; backdrop-filter: blur(4px); }
 .result-content { min-width: 0; overflow-wrap: anywhere; }
 .result-outcome { color: var(--muted); font-size: .85rem; margin-top: 3px; }
 
-.standard-portrait {
-  display: block;
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  background: #132845;
-}
-.card-photo .standard-portrait img, .profile-photo .standard-portrait img {
-  position: absolute;
-  top: var(--portrait-y);
-  left: var(--portrait-x);
-  width: 300%;
-  height: 300%;
-  max-width: none;
-  object-fit: fill;
-}
-.profile-photo .standard-portrait {
-  inset-inline-start: auto;
-  width: min(100%, 390px);
-}
 @media (max-width: 850px) {
   .hero { min-height: 260px; }
   .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -187,9 +159,7 @@ dialog::backdrop { background: #000c; backdrop-filter: blur(4px); }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .card-content { padding: 9px; }
   .card h3 { font-size: .97rem; }
-  .profile-identity { max-width: 67%; padding: 45px 11px 16px; }
-  .detail-head { min-height: 220px; }
-  .profile-photo { left: 30%; }
+  .profile-identity { padding: 16px 0; }
   .profile-tabs, .detail-body { padding-inline: 9px; }
   .profile-tabs { gap: 5px; }
   .profile-tabs button { padding-inline: 9px; }

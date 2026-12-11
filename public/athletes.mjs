@@ -1,3 +1,4 @@
+import { portrait } from './portraits.mjs';
 import { createCountdown, updateCountdowns } from './countdown.mjs';
 
 const byId = (id) => document.getElementById(id);
@@ -26,51 +27,6 @@ function element(tag, className, label) {
   return result;
 }
 
-const editorialPortraits = {
-  'enkh-orgil': '/rainy/stats-enkh.webp',
-  'tsendbaatar': '/rainy/stats-tsendbaatar.webp',
-  'ijf-25493': '/rainy/stats-enkhriilen.webp',
-  'uww-tulga': '/rainy/stats-tulga.webp'
-};
-
-function portrait(athlete, eager = false) {
-  const placeholder = element('span', 'initials', athlete.name.split(' ').at(-1).slice(0, 2).toUpperCase());
-  placeholder.setAttribute('aria-hidden', 'true');
-  const artwork = editorialPortraits[athlete.id];
-  const image = (src, alt) => {
-    const img = element('img', '');
-    img.loading = eager ? 'eager' : 'lazy';
-    img.referrerPolicy = 'no-referrer';
-    img.alt = alt;
-    img.src = src;
-    return img;
-  };
-
-  function originalPhoto() {
-    if (!athlete.photo) return placeholder;
-    const img = image(athlete.photo, athlete.name);
-    img.addEventListener('error', () => img.replaceWith(placeholder), { once: true });
-    return img;
-  }
-
-  function standardPhoto() {
-    const tile = athlete.portraitTile;
-    if (!tile) return originalPhoto();
-    const frame = element('span', 'standard-portrait');
-    const picture = image('/rainy/' + tile.file, athlete.name);
-    picture.style.setProperty('--portrait-x', String(tile.col * -100) + '%');
-    picture.style.setProperty('--portrait-y', String(tile.row * -100) + '%');
-    picture.addEventListener('error', () => frame.replaceWith(originalPhoto()), { once: true });
-    frame.append(picture);
-    return frame;
-  }
-
-  if (!artwork) return standardPhoto();
-  const img = image(artwork, athlete.name + ' · AI хөрөг');
-  img.addEventListener('error', () => img.replaceWith(standardPhoto()), { once: true });
-  return img;
-}
-
 const rankAuthority = (athlete) => athlete.rank?.authority || athlete.authority;
 
 function metric(athlete) {
@@ -90,7 +46,6 @@ function createCard(athlete) {
   card.href = '#' + athlete.id;
   const image = element('div', 'card-photo');
   image.append(portrait(athlete), element('span', 'tag', athlete.sport));
-  if (editorialPortraits[athlete.id]) image.append(element('span', 'portrait-credit', 'AI хөрөг'));
   const content = element('div', 'card-content');
   content.append(element('h3', '', athlete.name), element('p', 'latin', athlete.latin), metric(athlete),
     element('span', 'card-action', 'Статистик үзэх →'));
@@ -289,7 +244,6 @@ function showProfile(athlete) {
   names.append(sources);
   const image = element('div', 'profile-photo');
   image.append(portrait(athlete, true));
-  if (editorialPortraits[athlete.id]) image.append(element('span', 'portrait-credit', 'AI хөрөг'));
   head.append(names, image);
 
   const tabs = element('div', 'profile-tabs');
