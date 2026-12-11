@@ -1,11 +1,11 @@
-.event-card { background: #141416; overflow: hidden; border: 1px solid #27272a; border-radius: 1rem; display: flex; flex-direction: column; }
-.event-cover { position: relative; isolation: isolate; aspect-ratio: 2.15; background: radial-gradient(ellipse at 85% 0, #6b4425, #201619 52%, #111114); }
+.event-card { background: #0c1728; overflow: hidden; border: 1px solid #24354e; border-radius: 1rem; display: flex; flex-direction: column; }
+.event-cover { position: relative; isolation: isolate; aspect-ratio: 2.15; background: radial-gradient(ellipse at 85% 0, #153e76, #10243f 52%, #0b1426); }
 .event-cover img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
 .event-cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #08080ac9, transparent 53%); pointer-events: none; z-index: 1; }
 .event-badges { position: absolute; inset: .75rem .75rem auto; display: flex; justify-content: space-between; gap: .5rem; z-index: 2; }
 .event-badges span { background: #09090bed; border: 1px solid #ffffff26; color: #f4f4f5; padding: .25rem .55rem; border-radius: .4rem; font-size: .6875rem; font-weight: 800; }
 .event-badges span[data-state="live"] { background: #c92335; border-color: #e44e60; }
-.event-filter[aria-pressed="true"] { background: #fbbf24; color: #17130c; border-color: #fbbf24; }
-.event-person img[data-portrait] { width: 3.05rem; height: 3.05rem; object-fit: cover; object-position: center 18%; border-radius: .65rem; background: #27272a; }
-.event-person span[data-portrait] { width: 3.05rem; height: 3.05rem; border-radius: .65rem; background: #27272a; display: grid; place-items: center; color: #a1a1aa; font-size: 1rem; font-weight: 800; }
+.event-filter[aria-pressed="true"] { background: #158df4; color: #071322; border-color: #158df4; }
+.event-person img[data-portrait] { width: 3.05rem; height: 3.05rem; object-fit: cover; object-position: center 18%; border-radius: .65rem; background: #24354e; }
+.event-person span[data-portrait] { width: 3.05rem; height: 3.05rem; border-radius: .65rem; background: #24354e; display: grid; place-items: center; color: #a1a1aa; font-size: 1rem; font-weight: 800; }
 #eventAdmin::backdrop { background: #000b; backdrop-filter: blur(4px); }

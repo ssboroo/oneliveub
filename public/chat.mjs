@@ -33,7 +33,7 @@ function render(messages) {
     const item = document.createElement('li');
     item.className = 'border-b border-zinc-800/70 px-4 py-2.5 last:border-0';
     const name = document.createElement('strong');
-    name.className = 'text-xs font-bold text-amber-300 [overflow-wrap:anywhere]';
+    name.className = 'text-xs font-bold text-sky-300 [overflow-wrap:anywhere]';
     name.textContent = message.name;
     const time = document.createElement('time');
     time.className = 'ml-2 text-[11px] text-zinc-500';

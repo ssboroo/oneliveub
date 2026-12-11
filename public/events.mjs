@@ -147,7 +147,7 @@ function eventCard(event) {
     time.dateTime = datetime ? event.starts + ':00+08:00' : event.starts;
     body.append(time);
     if (event.status === 'upcoming') {
-      const countdown = node('div', 'text-sm font-extrabold tabular-nums text-amber-300');
+      const countdown = node('div', 'text-sm font-extrabold tabular-nums text-sky-300');
       countdown.setAttribute('aria-label', 'Эхлэх хүртэлх хугацаа');
       countdown.setAttribute('role', 'timer');
       countdown.dataset.start = String(+date);
@@ -155,7 +155,7 @@ function eventCard(event) {
       body.append(countdown);
     }
   } else if (event.status === 'upcoming') {
-    body.append(node('p', 'text-xs font-semibold text-amber-300', 'Огноо хүлээгдэж байна'));
+    body.append(node('p', 'text-xs font-semibold text-sky-300', 'Огноо хүлээгдэж байна'));
   }
   if (event.details) body.append(node('p', 'text-xs leading-relaxed text-zinc-400', event.details));
 
@@ -167,7 +167,7 @@ function eventCard(event) {
 
   const links = node('div', 'mt-auto flex flex-wrap items-center gap-3 pt-1 text-xs font-semibold');
   if (event.watch) {
-    const watch = node('a', 'rounded-lg bg-amber-500 px-3 py-2 text-black hover:bg-amber-400',
+    const watch = node('a', 'rounded-lg bg-sky-500 px-3 py-2 text-black hover:bg-sky-400',
       event.status === 'completed' ? 'Бичлэг үзэх ↗' : 'Дамжуулалт үзэх ↗');
     watch.href = event.watch;
     watch.target = '_blank';
@@ -221,7 +221,7 @@ function renderAthletes() {
     const card = node('article', 'rounded-2xl border border-zinc-800 bg-zinc-900/75 p-4');
     card.append(participant(profile.name, 'MN', records.find((event) => event.athleteImage)?.athleteImage));
     if (profile.stats) {
-      card.append(node('p', 'mt-3 text-sm font-semibold text-amber-200', profile.stats));
+      card.append(node('p', 'mt-3 text-sm font-semibold text-sky-200', profile.stats));
     }
     const details = node('details', 'mt-3 border-t border-zinc-800 pt-3');
     details.append(node('summary', 'cursor-pointer text-sm font-semibold text-white', 'Бүртгэгдсэн үр дүн · ' + history.length));
@@ -236,7 +236,7 @@ function renderAthletes() {
     }
     details.append(list);
     if (profile.source) {
-      const source = node('a', 'mt-3 inline-block text-xs font-semibold text-amber-300 hover:underline', 'Албан ёсны дэлгэрэнгүй ↗');
+      const source = node('a', 'mt-3 inline-block text-xs font-semibold text-sky-300 hover:underline', 'Албан ёсны дэлгэрэнгүй ↗');
       source.href = profile.source;
       source.target = '_blank';
       source.rel = 'noopener noreferrer';

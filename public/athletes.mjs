@@ -9,6 +9,9 @@ const localDate = new Intl.DateTimeFormat('mn-MN', {
   timeZone: 'Asia/Ulaanbaatar', month: 'long', day: 'numeric', year: 'numeric'
 });
 const normalize = (value) => value.toLocaleLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const query = new URLSearchParams(location.search);
+search.value = query.get('q') || '';
+if (query.get('sort') === 'rank') sort.value = 'rank';
 let athletes = [];
 let calendar;
 let calendarFailed = false;

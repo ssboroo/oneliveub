@@ -3,89 +3,136 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ONE Championship — Шууд дамжуулалт | ONE LIVE HUB</title>
-  <meta name="description" content="ONE Championship-ийн шууд дамжуулалтыг үзэж, бусад үзэгчтэй чатлаарай.">
+  <title>RAINY SPORTS — Монгол тамирчдын нэгдсэн портал</title>
+  <meta name="description" content="Монгол тамирчдын амжилт, дэлхийн чансаа, тэмцээний хуваарь болон шууд дамжуулалт.">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="ONE LIVE HUB">
-  <meta property="og:title" content="ONE Championship — Шууд дамжуулалт">
-  <meta property="og:description" content="Тулааныг шууд үзэж, бусад үзэгчтэй чатлаарай.">
+  <meta property="og:site_name" content="RAINY SPORTS">
+  <meta property="og:title" content="RAINY SPORTS — Монгол тамирчдын нэгдсэн портал">
+  <meta property="og:description" content="Монгол тамирчдын амжилт, дэлхийн чансаа, тэмцээний хуваарь болон шууд дамжуулалт.">
   <meta property="og:url" content="https://oneliveub.netlify.app/">
-  <meta property="og:image" content="https://oneliveub.netlify.app/one-championship-share.jpg">
+  <meta property="og:image" content="https://oneliveub.netlify.app/rainy/share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ONE Championship сэдэвтэй хоёр тулаанчийн нүүр зураг">
+  <meta property="og:image:alt" content="RAINY SPORTS ба Монгол тамирчдын нүүр зураг">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ONE Championship — Шууд дамжуулалт">
-  <meta name="twitter:description" content="Тулааныг шууд үзэж, бусад үзэгчтэй чатлаарай.">
-  <meta name="twitter:image" content="https://oneliveub.netlify.app/one-championship-share.jpg">
+  <meta name="twitter:title" content="RAINY SPORTS — Монгол тамирчдын нэгдсэн портал">
+  <meta name="twitter:description" content="Монгол тамирчдын амжилт, дэлхийн чансаа, тэмцээний хуваарь болон шууд дамжуулалт.">
+  <meta name="twitter:image" content="https://oneliveub.netlify.app/rainy/share.jpg">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.6.13"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/events.css">
+  <link rel="stylesheet" href="/rainy.css">
   <style>
     body {
       font-family: 'Inter', sans-serif;
       background-color: #09090b;
       color: #f4f4f5;
     }
-    .glass-bar {
-      background: rgba(18, 18, 22, 0.9);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .player-overlay {
-      background: rgba(12, 12, 16, 0.85);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(250, 204, 21, 0.4);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
-    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Navbar -->
-  <header class="sticky top-0 z-40 glass-bar">
-    <div class="max-w-6xl mx-auto px-4 h-14 sm:h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-500 to-red-600 flex items-center justify-center font-black text-black text-base">
-          ONE
-        </div>
-        <div>
-          <h1 id="eventTitleDisplay" class="font-extrabold text-sm sm:text-base tracking-tight leading-none text-white">
-            ONE FRIDAY FIGHTS — ШУУД ДАМЖУУЛАЛТ
-          </h1>
-          <div class="flex items-center gap-2 mt-1">
-            <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
-            <span id="liveStatusText" class="text-[11px] text-zinc-400 font-medium">Шууд дамжуулалт</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs">
-          <span class="text-zinc-400">УБ:</span>
-          <span id="ubClock" class="font-mono font-bold text-amber-400">--:--:--</span>
-        </div>
-
-        <button onclick="openDonateModal()" class="flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs transition shadow-lg shadow-amber-500/20">
-          <span>☕</span>
-          <span>Кофе авч өгөх</span>
-        </button>
-
-        <a href="#events" class="rounded-lg border border-zinc-700 px-2.5 py-2 text-xs font-semibold text-zinc-200 hover:border-amber-400">Тэмцээн</a>
-
-        <a href="/athletes.html" class="rounded-lg border border-zinc-700 px-2 py-2 text-xs font-semibold text-zinc-200 hover:border-amber-400">Тамирчид</a>
-
-        <!-- Admin Trigger Button -->
-        <button onclick="openAdminModal()" title="Админ тохиргоо" class="p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white text-xs transition">
-          ⚙️
-        </button>
-      </div>
+  <header class="rainy-header">
+    <div class="rainy-nav">
+      <a class="rainy-brand" href="/" aria-label="RAINY SPORTS нүүр">
+        <span class="rainy-wing" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>RAINY <b>SPORTS</b></span>
+      </a>
+      <nav aria-label="Үндсэн цэс" class="rainy-navlinks">
+        <a class="active" href="#top"><span aria-hidden="true">⌂</span> Нүүр</a>
+        <a href="/athletes.html"><span aria-hidden="true">▥</span> Статистик</a>
+        <a href="#rankings"><span aria-hidden="true">♜</span> Чансаа</a>
+        <a href="#events"><span aria-hidden="true">▦</span> Хуваарь</a>
+        <a href="#watch"><span aria-hidden="true">◉</span> Live</a>
+        <a href="#news"><span aria-hidden="true">▤</span> Мэдээ</a>
+      </nav>
+      <form class="rainy-search" action="/athletes.html">
+        <label class="rainy-sr" for="rainySearch">Тамирчин хайх</label>
+        <span aria-hidden="true">⌕</span><input name="q" id="rainySearch" type="search" placeholder="Хайх…">
+      </form>
+      <button type="button" class="rainy-button sign-in" onclick="openAdminModal()">Нэвтрэх</button>
     </div>
   </header>
 
-  <!-- Main Single Video Area -->
-  <main id="watch" class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-6 grid grid-cols-1 content-center items-start gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
+  <main id="top">
+    <section class="rainy-hero" aria-labelledby="rainyTitle">
+      <div class="rainy-portraits">
+        <img class="rainy-tulga" src="/rainy/uww-tulga.webp" alt="Т. Тулга" fetchpriority="high">
+        <img class="rainy-enkhriilen" src="/rainy/ijf-25493.webp" alt="Л. Энхрийлэн" fetchpriority="high">
+        <img class="rainy-orgil" src="/rainy/enkh-orgil.webp" alt="Б. Энх-Оргил" fetchpriority="high">
+        <img class="rainy-baasankhuu" src="/rainy/ijf-65319.webp" alt="Б. Баасанхүү" fetchpriority="high">
+      </div>
+      <div class="rainy-hero-inner">
+        <h1 id="rainyTitle">Дэлхийд өрсөлдөж буй<br>Монгол тамирчдын<br><em>нэгдсэн портал</em></h1>
+        <div class="rainy-hero-links">
+          <a href="#watch"><b aria-hidden="true">◉</b> Live дамжуулалт</a>
+          <a href="/athletes.html"><b aria-hidden="true">▥</b> Тамирчдын статистик</a>
+          <a href="#rankings"><b aria-hidden="true">♜</b> Дэлхийн чансаа</a>
+          <a href="#events"><b aria-hidden="true">▦</b> Тэмцээний хуваарь</a>
+        </div>
+        <a href="#watch" class="rainy-button">Одоо үзэх <span aria-hidden="true">▶</span></a>
+      </div>
+    </section>
+
+    <div class="rainy-grid">
+      <article class="rainy-feature rainy-panel" aria-labelledby="eventTitleDisplay">
+        <div class="rainy-feature-copy">
+          <span id="liveStatusText" class="rainy-live">ДАМЖУУЛАЛТ</span>
+          <h2 id="eventTitleDisplay">Шууд дамжуулалт</h2>
+          <a href="#watch" class="rainy-button red">Шууд үзэх <span aria-hidden="true">▶</span></a>
+        </div>
+      </article>
+
+      <section class="rainy-panel rainy-schedule" aria-labelledby="rainyScheduleTitle">
+        <div class="rainy-panel-heading">
+          <h2 id="rainyScheduleTitle">▦ Тэмцээний хуваарь</h2><a href="#events">Бүгдийг харах →</a>
+        </div>
+        <div id="rainySchedule" class="rainy-list"><p class="rainy-note">Хуваарь ачаалж байна…</p></div>
+      </section>
+
+      <section id="rankings" class="rainy-panel rainy-ranking" aria-labelledby="rainyRankingTitle">
+        <div class="rainy-panel-heading">
+          <h2 id="rainyRankingTitle">♜ Дэлхийн чансаа</h2><a href="/athletes.html?sort=rank">Бүгдийг харах →</a>
+        </div>
+        <div id="rainyRankTabs" class="rainy-tabs" aria-label="Спортын холбоо"></div>
+        <div id="rainyRanks" class="rainy-list"><p class="rainy-note">Чансаа ачаалж байна…</p></div>
+      </section>
+
+      <section id="news" class="rainy-panel rainy-news" aria-labelledby="rainyNewsTitle">
+        <div class="rainy-panel-heading">
+          <h2 id="rainyNewsTitle">Мэдээ, мэдээлэл</h2><a href="#events">Үр дүн харах →</a>
+        </div>
+        <div class="rainy-news-layout">
+          <a class="rainy-story" href="https://www.onefc.com/news/one-fight-night-38-andrade-vs-baatarkhuu-results-and-highlights-for-every-match/" target="_blank" rel="noopener noreferrer">
+            <img src="/rainy/one-news.webp" alt="Б. Энх-Оргил ONE Fight Night 38 тэмцээнд">
+            <div><span>МОНГОЛ СПОРТ</span><h3>Б. Энх-Оргил ONE-ийн дэлхийн аварга болсон тулаан</h3><small>ONE Championship · 2025.12.06</small></div>
+          </a>
+          <div class="rainy-headlines">
+            <a href="https://www.ijf.org/news/show/48-kg-tsunoda-takes-the-biggest-prize-of-all" target="_blank" rel="noopener noreferrer"><img src="/rainy/ijf-65319.webp" alt=""><span>Б. Баасанхүүгийн олимпын мөнгөн медаль<small>IJF · Парис 2024</small></span></a>
+            <a href="https://uww.org/articles/ranking-series-hosts-2027-zagreb-coralville-ulaanbaatar" target="_blank" rel="noopener noreferrer"><img src="/rainy/uww-tulga.webp" alt=""><span>Улаанбаатар 2027 оны UWW Ranking Series-ийг зохион байгуулна<small>United World Wrestling</small></span></a>
+            <a href="https://about.fiba.basketball/en/news/mongolia-to-host-fiba-3x3-asia-cup-2027" target="_blank" rel="noopener noreferrer"><img src="/rainy/khulan.webp" alt=""><span>FIBA 3×3 Азийн цом Монголд болно<small>FIBA · 2027 оны хуваарь</small></span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="rainy-panel rainy-video" aria-labelledby="rainyVideoTitle">
+        <div class="rainy-panel-heading">
+          <h2 id="rainyVideoTitle">▶ Видео</h2><a href="#watch">Тоглуулагч →</a>
+        </div>
+        <a class="rainy-video-frame" href="https://www.onefc.com/videos/enkh-orgil-baatarkhuu-submits-fabricio-andrade-and-wins-the-one-bantamweight-mma-world-title/" target="_blank" rel="noopener noreferrer">
+          <img src="/rainy/one-news.webp" alt="Б. Энх-Оргилын аваргын тулааны бичлэг">
+          <span class="rainy-play" aria-hidden="true">▶</span><strong>Б. Энх-Оргилын ялалтын мөч</strong>
+        </a>
+      </section>
+
+      <aside class="rainy-panel rainy-promo">
+        <div><h2>Тамирчдаа<br>илүү ойроос</h2><p>Фото, чансаа, үр дүн, дараагийн тэмцээн</p><a href="/athletes.html" class="rainy-button">Лавлах үзэх →</a></div>
+        <div class="rainy-phone" aria-hidden="true"><span>RAINY <b>SPORTS</b></span><img src="/rainy/ijf-25493.webp" alt=""><i></i><i></i><i></i></div>
+      </aside>
+    </div>
+    <div class="rainy-watch-heading"><h2>Шууд дамжуулалт</h2><span id="ubClock" aria-label="Улаанбаатарын цаг">--:--:--</span></div>
+  <section aria-label="Шууд дамжуулалтын тоглуулагч ба чат" id="watch" class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-6 grid grid-cols-1 content-center items-start gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
     <div class="min-w-0">
     
       <!-- Video Player Wrapper -->
@@ -113,53 +160,11 @@
           playsinline>
         </video>
 
-        <!-- VIDEO CORNER DONATION OVERLAY (Expanded) -->
-        <div id="cornerDonateBox" class="hidden player-overlay absolute top-3 right-3 z-20 rounded-xl p-2.5 sm:p-3 w-[225px] sm:w-[260px] transition-all">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <div class="flex items-center gap-1.5">
-              <span class="text-sm">☕</span>
-              <span class="text-[11px] font-extrabold text-amber-400 uppercase tracking-wide">Кофе авч өгөх</span>
-            </div>
-            <button onclick="toggleCornerDonate(false)" title="Хураах" class="w-5 h-5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center text-xs">
-              ✕
-            </button>
-          </div>
-
-          <div class="text-[10px] text-emerald-400 font-bold mb-1.5">Хаан Банк (Khan Bank)</div>
-
-          <div class="space-y-1.5">
-            <button onclick="copyText('64000500', 'ibanCornerBadge')" class="w-full flex items-center justify-between bg-zinc-900/95 hover:bg-zinc-800 border border-zinc-700/80 rounded-lg px-2 py-1.5 text-left transition">
-              <div>
-                <span class="block text-[9px] text-zinc-400 uppercase leading-none">IBAN</span>
-                <span class="font-mono text-xs font-bold text-white">64000500</span>
-              </div>
-              <span id="ibanCornerBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">Хуулах</span>
-            </button>
-
-            <button onclick="copyText('5171694698', 'accCornerBadge')" class="w-full flex items-center justify-between bg-zinc-900/95 hover:bg-zinc-800 border border-zinc-700/80 rounded-lg px-2 py-1.5 text-left transition">
-              <div>
-                <span class="block text-[9px] text-zinc-400 uppercase leading-none">Дансны дугаар</span>
-                <span class="font-mono text-xs font-bold text-amber-400">5171694698</span>
-              </div>
-              <span id="accCornerBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">Хуулах</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- VIDEO CORNER DONATION OVERLAY (Minimized Pill) -->
-        <button 
-          id="cornerDonateMini" 
-          onclick="toggleCornerDonate(true)"
-          class="flex player-overlay absolute top-3 right-3 z-20 items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-amber-400 hover:bg-zinc-900 transition">
-          <span>☕</span>
-          <span>Хаан Банк: 5171694698</span>
-        </button>
-
       </div>
 
       <!-- Compact Footer Note -->
       <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 px-1">
-        <span><a id="sourceLink" class="hidden text-amber-300 hover:underline" target="_blank" rel="noopener noreferrer">Эх холбоосоор нээх ↗</a></span>
+        <span><a id="sourceLink" class="hidden text-sky-300 hover:underline" target="_blank" rel="noopener noreferrer">Эх холбоосоор нээх ↗</a></span>
         <span id="syncStatusBadge" class="text-emerald-400/90 font-medium">Тохиргоог шалгаж байна…</span>
       </div>
     </div>
@@ -175,16 +180,16 @@
       </div>
       <form id="chatForm" class="space-y-2 border-t border-zinc-800 p-3">
         <label for="chatName" class="sr-only">Таны нэр</label>
-        <input id="chatName" required maxlength="24" autocomplete="nickname" placeholder="Таны нэр" class="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-base text-white focus:border-amber-500 focus:outline-none sm:text-sm">
+        <input id="chatName" required maxlength="24" autocomplete="nickname" placeholder="Таны нэр" class="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-base text-white focus:border-sky-500 focus:outline-none sm:text-sm">
         <div class="flex gap-2">
           <label for="chatMessage" class="sr-only">Зурвас</label>
-          <input id="chatMessage" required maxlength="300" autocomplete="off" placeholder="Зурвас бичих…" class="min-w-0 flex-1 rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-base text-white focus:border-amber-500 focus:outline-none sm:text-sm">
-          <button id="chatSend" type="submit" class="rounded-lg bg-amber-500 px-3 text-xs font-bold text-black hover:bg-amber-400 disabled:opacity-50">Илгээх</button>
+          <input id="chatMessage" required maxlength="300" autocomplete="off" placeholder="Зурвас бичих…" class="min-w-0 flex-1 rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-base text-white focus:border-sky-500 focus:outline-none sm:text-sm">
+          <button id="chatSend" type="submit" class="rounded-lg bg-sky-500 px-3 text-xs font-bold text-black hover:bg-sky-400 disabled:opacity-50">Илгээх</button>
         </div>
-        <p id="chatFeedback" role="status" class="text-xs text-amber-300 empty:hidden"></p>
+        <p id="chatFeedback" role="status" class="text-xs text-sky-300 empty:hidden"></p>
       </form>
     </section>
-  </main>
+  </section>
 
   <section id="events" aria-labelledby="eventsTitle" class="mx-auto mb-10 w-full max-w-6xl scroll-mt-24 px-3 sm:px-4">
     <div class="border-t border-zinc-800 pt-6">
@@ -201,51 +206,20 @@
             <option value="">Бүх он</option>
           </select>
         </label>
-        <a href="#athletes" class="text-sm font-bold text-amber-300 hover:underline">Тамирчдын үзүүлэлт ↓</a>
+        <a href="#athletes" class="text-sm font-bold text-sky-300 hover:underline">Тамирчдын үзүүлэлт ↓</a>
       </div>
       <div id="eventFilters" aria-label="Тэмцээн шүүх" class="my-4 flex flex-wrap items-center gap-2"></div>
       <p id="eventNotice" role="status" class="py-3 text-sm text-zinc-400">Тэмцээнүүдийг ачаалж байна…</p>
       <div id="eventCards" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
       <section id="athletes" aria-labelledby="athleteHeading" class="mt-10 scroll-mt-24 border-t border-zinc-800 pt-6">
         <h2 id="athleteHeading" class="mb-4 text-2xl font-black text-white">Тамирчдын үзүүлэлт ба өмнөх тулаан</h2>
-        <a href="/athletes.html" class="mb-4 inline-block text-sm font-bold text-amber-300 hover:underline">Бүх бүртгэлтэй тамирчны чансаа, профайл ↗</a>
+        <a href="/athletes.html" class="mb-4 inline-block text-sm font-bold text-sky-300 hover:underline">Бүх бүртгэлтэй тамирчны чансаа, профайл ↗</a>
         <div id="athleteCards" class="grid gap-4 sm:grid-cols-2"></div>
       </section>
     </div>
   </section>
 
-  <!-- Donation Modal -->
-  <div id="donateModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-sm w-full p-6 relative shadow-2xl">
-      <button onclick="closeDonateModal()" class="absolute top-4 right-4 text-zinc-400 hover:text-white text-lg">✕</button>
-      <div class="text-center">
-        <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-2xl mx-auto mb-3">☕</div>
-        <h3 class="text-lg font-extrabold text-white">Кофе авч өгөх</h3>
-        <p class="text-xs text-zinc-400 mt-1">Шууд дамжуулалтыг дэмжиж байгаад баярлалаа!</p>
-      </div>
-
-      <div class="mt-4 space-y-2.5 bg-zinc-950 p-4 rounded-xl border border-zinc-800">
-        <div class="flex justify-between text-xs pb-2 border-b border-zinc-800">
-          <span class="text-zinc-400">Банк:</span>
-          <span class="font-bold text-emerald-400">Хаан Банк (Khan Bank)</span>
-        </div>
-        <div class="flex items-center justify-between">
-          <div>
-            <span class="block text-[10px] text-zinc-400">IBAN</span>
-            <span class="font-mono font-bold text-sm text-white">64000500</span>
-          </div>
-          <button onclick="copyText('64000500', 'modalIbanBtn')" id="modalIbanBtn" class="px-3 py-1.5 rounded-lg bg-zinc-800 text-xs font-semibold text-amber-400">Хуулах</button>
-        </div>
-        <div class="flex items-center justify-between">
-          <div>
-            <span class="block text-[10px] text-zinc-400">Дансны дугаар</span>
-            <span class="font-mono font-bold text-sm text-amber-400">5171694698</span>
-          </div>
-          <button onclick="copyText('5171694698', 'modalAccBtn')" id="modalAccBtn" class="px-3 py-1.5 rounded-lg bg-amber-500 text-xs font-bold text-black">Хуулах</button>
-        </div>
-      </div>
-    </div>
-  </div>
+  </main>
 
   <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <form id="adminForm" class="relative w-full max-w-md space-y-4 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-2xl">
@@ -261,8 +235,8 @@
         <input id="adminPassInput" type="password" required autocomplete="current-password" class="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 p-2.5 text-sm">
       </label>
       <p id="saveFeedbackMsg" role="status" class="text-xs text-zinc-300"></p>
-      <button id="openEventAdmin" type="button" class="w-full rounded-xl border border-zinc-700 py-2.5 text-sm font-semibold text-zinc-200 hover:border-amber-500">Тэмцээн нэмэх, засах</button>
-      <button id="saveBroadcastBtn" type="submit" class="w-full rounded-xl bg-amber-500 py-2.5 text-sm font-bold text-black disabled:opacity-50">Хадгалах · бүх үзэгчдэд шинэчлэх</button>
+      <button id="openEventAdmin" type="button" class="w-full rounded-xl border border-zinc-700 py-2.5 text-sm font-semibold text-zinc-200 hover:border-sky-500">Тэмцээн нэмэх, засах</button>
+      <button id="saveBroadcastBtn" type="submit" class="w-full rounded-xl bg-sky-500 py-2.5 text-sm font-bold text-black disabled:opacity-50">Хадгалах · бүх үзэгчдэд шинэчлэх</button>
     </form>
   </div>
 
@@ -332,13 +306,14 @@
       <label class="text-xs text-zinc-300 sm:col-span-2">Админ нууц түлхүүр
         <input name="password" type="password" autocomplete="current-password" required class="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white">
       </label>
-      <p id="eventAdminNotice" role="status" class="text-xs text-amber-300 sm:col-span-2"></p>
-      <button id="saveEvent" type="submit" class="rounded-lg bg-amber-500 p-2 text-sm font-bold text-black disabled:opacity-50 sm:col-span-2">Тэмцээнийг хадгалах</button>
+      <p id="eventAdminNotice" role="status" class="text-xs text-sky-300 sm:col-span-2"></p>
+      <button id="saveEvent" type="submit" class="rounded-lg bg-sky-500 p-2 text-sm font-bold text-black disabled:opacity-50 sm:col-span-2">Тэмцээнийг хадгалах</button>
     </form>
   </dialog>
 
   <script type="module" src="/app.mjs"></script>
   <script type="module" src="/chat.mjs"></script>
   <script type="module" src="/events.mjs"></script>
+  <script type="module" src="/rainy.mjs"></script>
 </body>
 </html>

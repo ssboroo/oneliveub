@@ -1,33 +1,5 @@
 import { defaultConfig, parseSource } from './source.mjs';
 
-function toggleCornerDonate(showFull) {
-  const fullBox = document.getElementById('cornerDonateBox');
-  const miniPill = document.getElementById('cornerDonateMini');
-  if (showFull) {
-    fullBox.classList.remove('hidden');
-    miniPill.classList.add('hidden');
-    miniPill.classList.remove('flex');
-  } else {
-    fullBox.classList.add('hidden');
-    miniPill.classList.remove('hidden');
-    miniPill.classList.add('flex');
-  }
-}
-
-function copyText(text, btnId) {
-  navigator.clipboard.writeText(text).then(() => {
-    const btn = document.getElementById(btnId);
-    if (!btn) return;
-    const orig = btn.textContent;
-    btn.textContent = 'Хуулагдлаа!';
-    setTimeout(() => btn.textContent = orig, 1800);
-  });
-}
-
-function openDonateModal() { document.getElementById('donateModal').classList.remove('hidden'); }
-function closeDonateModal() { document.getElementById('donateModal').classList.add('hidden'); }
-
-
 const byId = (id) => document.getElementById(id);
 const api = '/.netlify/functions/stream';
 const iframe = byId('iframePlayer');
@@ -161,7 +133,7 @@ byId('adminForm').addEventListener('submit', async (event) => {
 });
 
 Object.assign(window, {
-  openAdminModal, closeAdminModal, openDonateModal, closeDonateModal, toggleCornerDonate, copyText
+  openAdminModal, closeAdminModal
 });
 
 const clock = new Intl.DateTimeFormat('en-GB', {
