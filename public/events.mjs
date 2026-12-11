@@ -1,3 +1,5 @@
+import { eventPoster } from './event-posters.mjs';
+
 const api = '/.netlify/functions/events';
 const byId = (id) => document.getElementById(id);
 const filters = byId('eventFilters');
@@ -125,10 +127,12 @@ function updateCountdowns() {
 function eventCard(event) {
   const article = node('article', 'event-card');
   const cover = node('div', 'event-cover');
-  if (event.poster) {
-    const photo = image(event.poster, '', event.title);
+  const artwork = eventPoster(event);
+  if (artwork) {
+    const photo = image(artwork.src, '', event.title);
     photo.addEventListener('error', () => photo.remove(), { once: true });
     cover.append(photo);
+    if (artwork.credit) cover.append(node('span', 'event-art-credit', artwork.credit));
   }
   const badges = node('div', 'event-badges');
   const status = node('span', '', states[event.status]);

@@ -51,7 +51,7 @@
         <label class="rainy-sr" for="rainySearch">Тамирчин хайх</label>
         <span aria-hidden="true">⌕</span><input name="q" id="rainySearch" type="search" placeholder="Хайх…">
       </form>
-      <button type="button" class="rainy-button sign-in" onclick="openAdminModal()">Нэвтрэх</button>
+      <button type="button" class="rainy-button sign-in" onclick="openAdminModal()">Админ нэвтрэх</button>
     </div>
   </header>
 
@@ -59,6 +59,7 @@
     <section id="watch" class="rainy-watch" aria-labelledby="livePlayerHeading">
       <div class="rainy-watch-heading">
         <h2 id="livePlayerHeading" class="rainy-watch-label"><span aria-hidden="true">▶</span> Шууд дамжуулалт</h2>
+        <button id="openDonation" type="button" class="rainy-coffee"><span aria-hidden="true">☕</span> Кофе авч өгөх</button>
         <span id="ubClock" aria-label="Улаанбаатарын цаг">--:--:--</span>
       </div>
       <section aria-label="Шууд дамжуулалтын тоглуулагч ба чат" class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-6 grid grid-cols-1 content-center items-start gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
@@ -224,6 +225,20 @@
 
   </main>
 
+  <dialog id="donationDialog" class="rainy-donation" aria-labelledby="donationTitle">
+    <button id="closeDonation" type="button" class="rainy-donation-close" aria-label="Хаах">×</button>
+    <h2 id="donationTitle">Кофе авч өгөх ☕</h2>
+    <p>RAINY SPORTS-ийг дэмжиж байгаад баярлалаа.</p>
+    <div id="donationDetails" hidden>
+      <label for="donationAccount">ХААН Банк · дансны дугаар</label>
+      <div class="rainy-donation-copy">
+        <input id="donationAccount" readonly inputmode="numeric">
+        <button id="copyDonation" type="button" class="rainy-button">Хуулах</button>
+      </div>
+    </div>
+    <p id="donationStatus" role="status"></p>
+  </dialog>
+
   <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <form id="adminForm" class="relative w-full max-w-md space-y-4 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-2xl">
       <button type="button" onclick="closeAdminModal()" aria-label="Хаах" class="absolute right-4 top-4 text-zinc-400">✕</button>
@@ -318,5 +333,6 @@
   <script type="module" src="/chat.mjs"></script>
   <script type="module" src="/events.mjs"></script>
   <script type="module" src="/rainy.mjs"></script>
+  <script type="module" src="/donation.mjs"></script>
 </body>
 </html>

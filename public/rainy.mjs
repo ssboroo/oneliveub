@@ -1,3 +1,5 @@
+import { eventPoster } from './event-posters.mjs';
+
 const byId = (id) => document.getElementById(id);
 const startOfToday = () => Math.floor((Date.now() + 8 * 3600000) / 86400000) * 86400000 - 8 * 3600000;
 const day = new Intl.DateTimeFormat('mn-MN', { month: '2-digit', day: '2-digit', timeZone: 'Asia/Ulaanbaatar' });
@@ -34,6 +36,15 @@ async function loadSchedule() {
       const label = node('span', '');
       label.append(node('strong', '', item.title), node('small', '', item.athlete));
       const time = node('span', 'rainy-time', item.starts?.length === 16 ? item.starts.slice(11) : '→');
+      const artwork = eventPoster(item);
+      if (artwork) {
+        const thumb = node('img', 'rainy-schedule-thumb');
+        thumb.src = artwork.src;
+        thumb.alt = '';
+        thumb.loading = 'lazy';
+        row.classList.add('has-poster');
+        row.append(thumb);
+      }
       row.append(date, label, time);
       return row;
     }));
