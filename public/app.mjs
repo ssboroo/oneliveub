@@ -2,6 +2,7 @@ import { defaultConfig, parseSource } from './source.mjs';
 
 const byId = (id) => document.getElementById(id);
 const api = '/.netlify/functions/stream';
+const watch = byId('watch');
 const iframe = byId('iframePlayer');
 const video = byId('videoPlayer');
 const message = byId('playerMessage');
@@ -17,11 +18,8 @@ function showMessage(text) {
   message.classList.toggle('hidden', !text);
 }
 
-function apply(next) {
-  config = next;
-  byId('eventTitleDisplay').textContent = next.title;
-  if (activeUrl === next.streamUrl) return;
-  activeUrl = next.streamUrl;
+function stopPlayback() {
+  activeUrl = undefined;
   hls?.destroy();
   hls = null;
   iframe.classList.add('hidden');
@@ -30,6 +28,14 @@ function apply(next) {
   video.pause();
   video.removeAttribute('src');
   video.load();
+}
+
+function apply(next) {
+  config = next;
+  byId('eventTitleDisplay').textContent = next.title;
+  if (!watch.open || activeUrl === next.streamUrl) return;
+  stopPlayback();
+  activeUrl = next.streamUrl;
 
   const link = byId('sourceLink');
   link.href = next.streamUrl;
@@ -77,7 +83,7 @@ async function sync() {
     if (!pendingSave && generation === saveGeneration) apply(next);
     badge.textContent = '● Автомат шинэчлэлт идэвхтэй';
   } catch {
-    if (!activeUrl) apply(defaultConfig);
+    if (!activeUrl && config === defaultConfig) apply(defaultConfig);
     badge.textContent = 'Холболтыг дахин шалгаж байна…';
   } finally {
     setTimeout(sync, 5000);
@@ -142,6 +148,24 @@ const clock = new Intl.DateTimeFormat('en-GB', {
 function updateClock() {
   byId('ubClock').textContent = clock.format();
 }
+function openWatchFromHash() {
+  if (location.hash !== '#watch') return;
+  watch.open = true;
+}
+
+document.addEventListener('click', (event) => {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (event.target.closest('a[href="#watch"]')) watch.open = true;
+});
+window.addEventListener('hashchange', openWatchFromHash);
+watch.addEventListener('toggle', () => {
+  if (watch.open) apply(config);
+  else {
+    stopPlayback();
+    if (location.hash === '#watch') history.replaceState(history.state, '', location.pathname + location.search);
+  }
+});
+openWatchFromHash();
 updateClock();
 setInterval(updateClock, 1000);
 sync();

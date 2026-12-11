@@ -44,7 +44,7 @@
         <a href="/athletes.html"><span aria-hidden="true">▥</span> Статистик</a>
         <a href="#rankings"><span aria-hidden="true">♜</span> Чансаа</a>
         <a href="#events"><span aria-hidden="true">▦</span> Хуваарь</a>
-        <a href="#watch"><span aria-hidden="true">◉</span> Live</a>
+        <a href="#watch" class="rainy-nav-live" aria-controls="watch"><span aria-hidden="true">◉</span> Live</a>
         <a href="#news"><span aria-hidden="true">▤</span> Мэдээ</a>
       </nav>
       <form class="rainy-search" action="/athletes.html">
@@ -56,13 +56,77 @@
   </header>
 
   <main id="top">
+    <details id="watch" class="rainy-watch">
+      <summary class="rainy-watch-heading">
+        <span class="rainy-watch-label"><span aria-hidden="true">▶</span> Шууд дамжуулалт</span>
+        <span id="ubClock" aria-label="Улаанбаатарын цаг">--:--:--</span>
+        <span class="rainy-watch-chevron" aria-hidden="true">›</span>
+      </summary>
+      <section aria-label="Шууд дамжуулалтын тоглуулагч ба чат" class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-6 grid grid-cols-1 content-center items-start gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
+        <div class="min-w-0">
+
+          <!-- Video Player Wrapper -->
+          <div id="playerContainer" class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl">
+
+            <!-- Iframe Player (YouTube / Facebook / Web Embed) -->
+            <iframe
+              id="iframePlayer"
+              class="hidden w-full h-full"
+              referrerpolicy="strict-origin-when-cross-origin"
+              title="Live Stream"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+              allowfullscreen>
+            </iframe>
+
+            <div id="playerMessage" class="absolute inset-0 grid place-items-center p-10 text-center text-sm text-zinc-300">Дамжуулалтыг ачаалж байна…</div>
+
+            <!-- Native Video Player (for .m3u8 / .mp4 direct links) -->
+            <video
+              id="videoPlayer"
+              class="hidden w-full h-full object-contain bg-black"
+              controls
+              autoplay
+              playsinline>
+            </video>
+
+          </div>
+
+          <!-- Compact Footer Note -->
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 px-1">
+            <span><a id="sourceLink" class="hidden text-sky-300 hover:underline" target="_blank" rel="noopener noreferrer">Эх холбоосоор нээх ↗</a></span>
+            <span id="syncStatusBadge" class="text-emerald-400/90 font-medium">Тохиргоог шалгаж байна…</span>
+          </div>
+        </div>
+
+        <section aria-labelledby="chatTitle" class="min-w-0 overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/75">
+          <header class="flex items-center justify-between gap-2 border-b border-zinc-800 px-4 py-3">
+            <h2 id="chatTitle" class="text-sm font-bold text-white">Үзэгчдийн чат</h2>
+            <span id="chatConnection" class="text-[11px] text-zinc-400">Холбогдож байна…</span>
+          </header>
+          <div class="relative">
+            <p id="chatEmpty" class="pointer-events-none absolute inset-x-0 top-12 px-5 text-center text-sm text-zinc-400">Чатад эхний зурвасаа бичээрэй.</p>
+            <ul id="chatMessages" aria-label="Зурвасууд" aria-live="polite" tabindex="0" class="h-56 overflow-y-auto lg:h-64"></ul>
+          </div>
+          <form id="chatForm" class="space-y-2 border-t border-zinc-800 p-3">
+            <label for="chatName" class="sr-only">Таны нэр</label>
+            <input id="chatName" required maxlength="24" autocomplete="nickname" placeholder="Таны нэр" class="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-base text-white focus:border-sky-500 focus:outline-none sm:text-sm">
+            <div class="flex gap-2">
+              <label for="chatMessage" class="sr-only">Зурвас</label>
+              <input id="chatMessage" required maxlength="300" autocomplete="off" placeholder="Зурвас бичих…" class="min-w-0 flex-1 rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-base text-white focus:border-sky-500 focus:outline-none sm:text-sm">
+              <button id="chatSend" type="submit" class="rounded-lg bg-sky-500 px-3 text-xs font-bold text-black hover:bg-sky-400 disabled:opacity-50">Илгээх</button>
+            </div>
+            <p id="chatFeedback" role="status" class="text-xs text-sky-300 empty:hidden"></p>
+          </form>
+        </section>
+      </section>
+    </details>
+
     <section class="rainy-hero" aria-labelledby="rainyTitle">
-      <div class="rainy-portraits">
-        <img class="rainy-tulga" src="/rainy/uww-tulga.webp" alt="Т. Тулга" fetchpriority="high">
-        <img class="rainy-enkhriilen" src="/rainy/ijf-25493.webp" alt="Л. Энхрийлэн" fetchpriority="high">
-        <img class="rainy-orgil" src="/rainy/enkh-orgil.webp" alt="Б. Энх-Оргил" fetchpriority="high">
-        <img class="rainy-baasankhuu" src="/rainy/ijf-65319.webp" alt="Б. Баасанхүү" fetchpriority="high">
-      </div>
+      <picture>
+        <source media="(max-width: 540px)" srcset="/rainy/athlete-hero-mobile.webp">
+            <img class="rainy-hero-art" src="/rainy/athlete-hero.webp" alt="Т. Тулга, Л. Энхрийлэн, Б. Энх-Оргил, Б. Баасанхүүгийн AI зурагт эвлүүлэг" fetchpriority="high">
+      </picture>
       <div class="rainy-hero-inner">
         <h1 id="rainyTitle">Дэлхийд өрсөлдөж буй<br>Монгол тамирчдын<br><em>нэгдсэн портал</em></h1>
         <div class="rainy-hero-links">
@@ -131,66 +195,6 @@
         <div class="rainy-phone" aria-hidden="true"><span>RAINY <b>SPORTS</b></span><img src="/rainy/ijf-25493.webp" alt=""><i></i><i></i><i></i></div>
       </aside>
     </div>
-    <div class="rainy-watch-heading"><h2>Шууд дамжуулалт</h2><span id="ubClock" aria-label="Улаанбаатарын цаг">--:--:--</span></div>
-  <section aria-label="Шууд дамжуулалтын тоглуулагч ба чат" id="watch" class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-6 grid grid-cols-1 content-center items-start gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
-    <div class="min-w-0">
-    
-      <!-- Video Player Wrapper -->
-      <div id="playerContainer" class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl">
-      
-        <!-- Iframe Player (YouTube / Facebook / Web Embed) -->
-        <iframe 
-          id="iframePlayer"
-          class="hidden w-full h-full"
-          referrerpolicy="strict-origin-when-cross-origin"
-          title="Live Stream"
-          frameborder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-          allowfullscreen>
-        </iframe>
-
-        <div id="playerMessage" class="absolute inset-0 grid place-items-center p-10 text-center text-sm text-zinc-300">Дамжуулалтыг ачаалж байна…</div>
-
-        <!-- Native Video Player (for .m3u8 / .mp4 direct links) -->
-        <video 
-          id="videoPlayer" 
-          class="hidden w-full h-full object-contain bg-black" 
-          controls 
-          autoplay 
-          playsinline>
-        </video>
-
-      </div>
-
-      <!-- Compact Footer Note -->
-      <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 px-1">
-        <span><a id="sourceLink" class="hidden text-sky-300 hover:underline" target="_blank" rel="noopener noreferrer">Эх холбоосоор нээх ↗</a></span>
-        <span id="syncStatusBadge" class="text-emerald-400/90 font-medium">Тохиргоог шалгаж байна…</span>
-      </div>
-    </div>
-
-    <section aria-labelledby="chatTitle" class="min-w-0 overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/75">
-      <header class="flex items-center justify-between gap-2 border-b border-zinc-800 px-4 py-3">
-        <h2 id="chatTitle" class="text-sm font-bold text-white">Үзэгчдийн чат</h2>
-        <span id="chatConnection" class="text-[11px] text-zinc-400">Холбогдож байна…</span>
-      </header>
-      <div class="relative">
-        <p id="chatEmpty" class="pointer-events-none absolute inset-x-0 top-12 px-5 text-center text-sm text-zinc-400">Чатад эхний зурвасаа бичээрэй.</p>
-        <ul id="chatMessages" aria-label="Зурвасууд" aria-live="polite" tabindex="0" class="h-56 overflow-y-auto lg:h-64"></ul>
-      </div>
-      <form id="chatForm" class="space-y-2 border-t border-zinc-800 p-3">
-        <label for="chatName" class="sr-only">Таны нэр</label>
-        <input id="chatName" required maxlength="24" autocomplete="nickname" placeholder="Таны нэр" class="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-base text-white focus:border-sky-500 focus:outline-none sm:text-sm">
-        <div class="flex gap-2">
-          <label for="chatMessage" class="sr-only">Зурвас</label>
-          <input id="chatMessage" required maxlength="300" autocomplete="off" placeholder="Зурвас бичих…" class="min-w-0 flex-1 rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-base text-white focus:border-sky-500 focus:outline-none sm:text-sm">
-          <button id="chatSend" type="submit" class="rounded-lg bg-sky-500 px-3 text-xs font-bold text-black hover:bg-sky-400 disabled:opacity-50">Илгээх</button>
-        </div>
-        <p id="chatFeedback" role="status" class="text-xs text-sky-300 empty:hidden"></p>
-      </form>
-    </section>
-  </section>
-
   <section id="events" aria-labelledby="eventsTitle" class="mx-auto mb-10 w-full max-w-6xl scroll-mt-24 px-3 sm:px-4">
     <div class="border-t border-zinc-800 pt-6">
       <div class="flex flex-wrap items-end justify-between gap-3">
