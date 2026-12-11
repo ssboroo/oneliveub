@@ -26,6 +26,7 @@ function element(tag, className, label) {
 
 const editorialPortraits = {
   'enkh-orgil': '/rainy/stats-enkh.webp',
+  'tsendbaatar': '/rainy/stats-tsendbaatar.webp',
   'ijf-25493': '/rainy/stats-enkhriilen.webp',
   'uww-tulga': '/rainy/stats-tulga.webp'
 };
@@ -34,29 +35,46 @@ function portrait(athlete, eager = false) {
   const placeholder = element('span', 'initials', athlete.name.split(' ').at(-1).slice(0, 2).toUpperCase());
   placeholder.setAttribute('aria-hidden', 'true');
   const artwork = editorialPortraits[athlete.id];
-  const source = artwork || athlete.photo;
-  if (!source) return placeholder;
+  const image = (src, alt) => {
+    const img = element('img', '');
+    img.loading = eager ? 'eager' : 'lazy';
+    img.referrerPolicy = 'no-referrer';
+    img.alt = alt;
+    img.src = src;
+    return img;
+  };
 
-  const img = element('img', '');
-  img.src = source;
-  img.alt = artwork ? athlete.name + ' · AI хөрөг' : athlete.name;
-  img.loading = eager ? 'eager' : 'lazy';
-  img.referrerPolicy = 'no-referrer';
-  img.addEventListener('error', () => {
-    if (artwork && athlete.photo && img.src.endsWith(artwork)) {
-      img.src = athlete.photo;
-      img.alt = athlete.name;
-    } else {
-      img.replaceWith(placeholder);
-    }
-  });
+  function originalPhoto() {
+    if (!athlete.photo) return placeholder;
+    const img = image(athlete.photo, athlete.name);
+    img.addEventListener('error', () => img.replaceWith(placeholder), { once: true });
+    return img;
+  }
+
+  function standardPhoto() {
+    const tile = athlete.portraitTile;
+    if (!tile) return originalPhoto();
+    const frame = element('span', 'standard-portrait');
+    const picture = image('/rainy/' + tile.file, athlete.name);
+    picture.style.setProperty('--portrait-x', String(tile.col * -100) + '%');
+    picture.style.setProperty('--portrait-y', String(tile.row * -100) + '%');
+    picture.addEventListener('error', () => frame.replaceWith(originalPhoto()), { once: true });
+    frame.append(picture);
+    return frame;
+  }
+
+  if (!artwork) return standardPhoto();
+  const img = image(artwork, athlete.name + ' · AI хөрөг');
+  img.addEventListener('error', () => img.replaceWith(standardPhoto()), { once: true });
   return img;
 }
+
+const rankAuthority = (athlete) => athlete.rank?.authority || athlete.authority;
 
 function metric(athlete) {
   const block = element('div', 'metric');
   if (athlete.rank) {
-    block.append(element('strong', '', '#' + athlete.rank.position + ' · ' + athlete.authority),
+    block.append(element('strong', '', '#' + athlete.rank.position + ' · ' + rankAuthority(athlete)),
       element('small', '', athlete.rank.discipline));
   } else {
     const [label, value] = athlete.stats[0] ?? ['Дэлгэрэнгүй', athlete.authority];
@@ -87,7 +105,7 @@ function renderDirectory() {
   if (sort.value === 'name') visible.sort((a, b) => a.name.localeCompare(b.name, 'mn'));
   if (sort.value === 'rank') {
     visible.sort((a, b) => a.sport.localeCompare(b.sport, 'mn') ||
-      a.authority.localeCompare(b.authority) ||
+      rankAuthority(a).localeCompare(rankAuthority(b)) ||
       (a.rank?.position ?? Infinity) - (b.rank?.position ?? Infinity));
   }
   byId('directoryCount').textContent = visible.length + ' / ' + athletes.length + ' тамирчин';
@@ -248,7 +266,7 @@ function statsOverview(athlete) {
   }
 
   if (athlete.rank) addMetric('Дэлхийн чансаа', '#' + athlete.rank.position,
-    [athlete.authority, athlete.rank.discipline, athlete.rank.asOf].filter(Boolean).join(' · '));
+    [rankAuthority(athlete), athlete.rank.discipline, athlete.rank.asOf].filter(Boolean).join(' · '));
   for (const [label, value] of athlete.stats) addMetric(label, value);
   panel.append(grid);
 
@@ -280,7 +298,7 @@ function showProfile(athlete) {
   names.append(element('p', 'profile-kicker', 'Монгол · ' + athlete.sport + ' · ' + athlete.authority),
     heading, element('p', 'detail-muted', athlete.latin));
   const sources = element('div', 'profile-sources');
-  sources.append(external('Албан ёсны профайл', athlete.source));
+  sources.append(external(athlete.authority + ' профайл', athlete.source));
   if (athlete.rankingUrl) sources.append(external('Чансааны эх сурвалж', athlete.rankingUrl));
   names.append(sources);
   const image = element('div', 'profile-photo');

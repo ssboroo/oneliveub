@@ -56,12 +56,11 @@
   </header>
 
   <main id="top">
-    <details id="watch" class="rainy-watch">
-      <summary class="rainy-watch-heading">
-        <span class="rainy-watch-label"><span aria-hidden="true">▶</span> Шууд дамжуулалт</span>
+    <section id="watch" class="rainy-watch" aria-labelledby="livePlayerHeading">
+      <div class="rainy-watch-heading">
+        <h2 id="livePlayerHeading" class="rainy-watch-label"><span aria-hidden="true">▶</span> Шууд дамжуулалт</h2>
         <span id="ubClock" aria-label="Улаанбаатарын цаг">--:--:--</span>
-        <span class="rainy-watch-chevron" aria-hidden="true">›</span>
-      </summary>
+      </div>
       <section aria-label="Шууд дамжуулалтын тоглуулагч ба чат" class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-6 grid grid-cols-1 content-center items-start gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div class="min-w-0">
 
@@ -120,7 +119,7 @@
           </form>
         </section>
       </section>
-    </details>
+    </section>
 
     <section class="rainy-hero" aria-labelledby="rainyTitle">
       <picture>

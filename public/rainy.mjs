@@ -42,6 +42,8 @@ async function loadSchedule() {
   }
 }
 
+const rankAuthority = (profile) => profile.rank?.authority || profile.authority;
+
 async function loadRanks() {
   const tabs = byId('rainyRankTabs');
   const ranks = byId('rainyRanks');
@@ -49,11 +51,11 @@ async function loadRanks() {
     const response = await fetch('/athletes-data.json', { signal: AbortSignal.timeout(8000) });
     if (!response.ok) throw new Error();
     const profiles = await response.json();
-    const authorities = [...new Set(profiles.filter((profile) => profile.rank).map((profile) => profile.authority))]
+    const authorities = [...new Set(profiles.filter((profile) => profile.rank).map(rankAuthority))]
       .sort((a, b) => a.localeCompare(b));
     function render(authority) {
       for (const tab of tabs.children) tab.setAttribute('aria-pressed', String(tab.textContent === authority));
-      const selected = profiles.filter((profile) => profile.rank && profile.authority === authority)
+      const selected = profiles.filter((profile) => profile.rank && rankAuthority(profile) === authority)
         .sort((a, b) => a.rank.position - b.rank.position).slice(0, 5);
       ranks.replaceChildren(...selected.map((profile) => {
         const row = node('a', 'rainy-rank-row');

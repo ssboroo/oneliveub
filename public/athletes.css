@@ -147,6 +147,30 @@ dialog::backdrop { background: #000c; backdrop-filter: blur(4px); }
 .result-date { flex: 0 0 auto; color: #b1d7f6; background: #162f4f; border-radius: 5px; padding: 4px; font-size: .74rem; font-variant-numeric: tabular-nums; }
 .result-content { min-width: 0; overflow-wrap: anywhere; }
 .result-outcome { color: var(--muted); font-size: .85rem; margin-top: 3px; }
+
+.standard-portrait {
+  display: block;
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #132845;
+}
+.card-photo .standard-portrait img, .profile-photo .standard-portrait img {
+  position: absolute;
+  top: var(--portrait-y);
+  left: var(--portrait-x);
+  width: 300%;
+  height: 300%;
+  max-width: none;
+  object-fit: fill;
+}
+.profile-photo .standard-portrait {
+  inset-inline-start: auto;
+  width: min(100%, 390px);
+}
 @media (max-width: 850px) {
   .hero { min-height: 260px; }
   .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }

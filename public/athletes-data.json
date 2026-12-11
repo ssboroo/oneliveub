@@ -21,7 +21,120 @@
         "ONE Bantamweight дэлхийн аварга, 2025"
       ]
     ],
-    "resultsUrl": "https://www.onefc.com/athletes/enkh-orgil-baatarkhuu/"
+    "resultsUrl": "https://www.onefc.com/athletes/enkh-orgil-baatarkhuu/",
+    "portraitTile": {
+      "file": "portraits-1.webp",
+      "col": 0,
+      "row": 0
+    }
+  },
+  {
+    "id": "tsendbaatar",
+    "name": "Э. Цэндбаатар",
+    "latin": "Tsendbaatar Erdenebat",
+    "sport": "Бокс",
+    "authority": "BoxingScene",
+    "source": "https://www.boxingscene.com/fighters/tsendbaatar-erdenebat",
+    "photo": "https://photo.boxingscene.com/uploads/tsendbaatar-erdenebat.jpg",
+    "stats": [
+      [
+        "Мэргэжлийн бокс · ялалт/ялагдал/тэнцээ",
+        "16–0–0"
+      ],
+      [
+        "Нокаутаар ялалт",
+        "6"
+      ],
+      [
+        "Мэргэжлийн тулаан",
+        "16"
+      ],
+      [
+        "Тулалдсан нийт үе",
+        "114"
+      ],
+      [
+        "Жин",
+        "Junior Lightweight · 130 фунт"
+      ],
+      [
+        "Зогсолт",
+        "Солгой"
+      ],
+      [
+        "Сүүлд тулалдсан",
+        "2026.11.13"
+      ],
+      [
+        "Азийн наадам",
+        "2018 · алт"
+      ],
+      [
+        "Сонирхогчдын ДАШТ",
+        "2019 · хүрэл"
+      ],
+      [
+        "Олимп",
+        "Рио 2016 · шөвгийн найм"
+      ]
+    ],
+    "resultsUrl": "https://www.wbaboxing.com/wba-boxer-profile?id=18493",
+    "results": [
+      [
+        "2026-11-13",
+        "Мухаммадхужа Якубов",
+        "Ялалт · 10 үе · санал нэгтэй шийдвэр · 98–91, 98–91, 99–90",
+        "https://www.boxingscene.com/fights/tsendbaatar-erdenebat-vs-muhammadkhuja-yaqubov"
+      ],
+      [
+        "2026-05-01",
+        "Коби Бриди",
+        "Ялалт · санал нэгтэй шийдвэр",
+        "https://www.boxingscene.com/fighters/tsendbaatar-erdenebat"
+      ],
+      [
+        "2025-11-21",
+        "Абрахам Монтойя",
+        "Ялалт · санал нэгтэй шийдвэр",
+        "https://www.boxingscene.com/fighters/tsendbaatar-erdenebat"
+      ],
+      [
+        "2025-07-12",
+        "Умберто Галиндо",
+        "Ялалт · санал нэгтэй шийдвэр",
+        "https://www.boxingscene.com/fights/tsendbaatar-erdenebat-vs-muhammadkhuja-yaqubov"
+      ],
+      [
+        "2025-02-15",
+        "Педро Бернал Родригес",
+        "Ялалт · VI үед техникийн нокаут · WBA Central Asia",
+        "https://www.wbaboxing.com/wba-boxer-profile?id=18493"
+      ],
+      [
+        "2019",
+        "Боксын ДАШТ",
+        "Хүрэл медаль",
+        ""
+      ],
+      [
+        "2018",
+        "Азийн наадам",
+        "Алтан медаль",
+        ""
+      ]
+    ],
+    "rankingUrl": "https://www.ringmagazine.com/news/the-rings-latest-ratings-fulghum-leads-movement-in-six-divisions-V3SIyQn3fefMHot2CCq2H",
+    "rank": {
+      "position": 7,
+      "authority": "The Ring",
+      "discipline": "Junior Lightweight · 130 фунт",
+      "asOf": "2026-11-20"
+    },
+    "portraitTile": {
+      "file": "portraits-1.webp",
+      "col": 1,
+      "row": 0
+    }
   },
   {
     "id": "ijf-25493",
@@ -117,6 +230,11 @@
       "position": 2,
       "discipline": "-63 кг",
       "asOf": "2026-11-30"
+    },
+    "portraitTile": {
+      "file": "portraits-1.webp",
+      "col": 2,
+      "row": 0
     }
   },
   {
@@ -142,7 +260,12 @@
       "discipline": "эрэгтэй 70 кг",
       "asOf": ""
     },
-    "resultsUrl": "https://uww.org/athletes/tumur-ochir-tulga"
+    "resultsUrl": "https://uww.org/athletes/tumur-ochir-tulga",
+    "portraitTile": {
+      "file": "portraits-1.webp",
+      "col": 0,
+      "row": 1
+    }
   },
   {
     "id": "ijf-65319",
@@ -208,6 +331,11 @@
       "position": 30,
       "discipline": "-48 кг",
       "asOf": "2026-11-30"
+    },
+    "portraitTile": {
+      "file": "portraits-1.webp",
+      "col": 1,
+      "row": 1
     }
   },
   {
@@ -232,45 +360,12 @@
         "2"
       ]
     ],
-    "resultsUrl": "https://www.ufc.com/athlete/batgerel-danaa"
-  },
-  {
-    "id": "tsendbaatar",
-    "name": "Э. Цэндбаатар",
-    "latin": "Tsendbaatar Erdenebat",
-    "sport": "Бокс",
-    "authority": "IBA",
-    "source": "https://night.iba.sport/persons/122-Tsendbaatar_Erdenebat/",
-    "photo": "https://photo.boxingscene.com/uploads/tsendbaatar-erdenebat.jpg",
-    "stats": [
-      [
-        "Дэлхийн аварга",
-        "2019 · хүрэл"
-      ],
-      [
-        "Азийн наадам",
-        "2018 · алт"
-      ],
-      [
-        "Олимп",
-        "Рио 2016 · шөвгийн найм"
-      ]
-    ],
-    "resultsUrl": "https://www.wbaboxing.com/wba-boxer-profile?id=18493",
-    "results": [
-      [
-        "2019",
-        "Боксын ДАШТ",
-        "Хүрэл медаль",
-        ""
-      ],
-      [
-        "2018",
-        "Азийн наадам",
-        "Алтан медаль",
-        ""
-      ]
-    ]
+    "resultsUrl": "https://www.ufc.com/athlete/batgerel-danaa",
+    "portraitTile": {
+      "file": "portraits-1.webp",
+      "col": 2,
+      "row": 1
+    }
   },
   {
     "id": "khulan",
@@ -297,7 +392,318 @@
         "9 оноо",
         "https://www.fiba.basketball/en/news/mongolia-upset-usa-at-fiba-3x3-world-cup-2025-quarter-finals"
       ]
-    ]
+    ],
+    "portraitTile": {
+      "file": "portraits-1.webp",
+      "col": 0,
+      "row": 2
+    }
+  },
+  {
+    "id": "sharavjamts",
+    "name": "Ш. Энхийн-Од",
+    "latin": "Enkhiin-Od Sharavjamts",
+    "sport": "Сагсан бөмбөг",
+    "authority": "FIBA",
+    "source": "https://www.fiba.basketball/en/players/280995-enkhiin-od-sharavjamts",
+    "photo": "https://storage.googleapis.com/gamecocksonline-com/2025/09/737bc0e8-sharavjamtsmike_2526headshot_websitecropped-scaled.jpg",
+    "stats": [
+      [
+        "2026 FIBA эрхийн шат · нэг тоглолтод",
+        "19.8 оноо"
+      ],
+      [
+        "Самбар",
+        "9.6"
+      ],
+      [
+        "Дамжуулалт",
+        "4.0"
+      ],
+      [
+        "Өндөр",
+        "203 см"
+      ]
+    ],
+    "resultsUrl": "https://www.fiba.basketball/en/players/280995-enkhiin-od-sharavjamts",
+    "results": [
+      [
+        "2026-11-29",
+        "Монгол – Малайз",
+        "23 оноо · 6 самбар · 1 дамжуулалт",
+        "https://www.fiba.basketball/en/events/fiba-asia-cup-2029-pre-qualifiers/games/132588-MGL-MAS"
+      ],
+      [
+        "2026-11-26",
+        "Монгол – Индонез",
+        "21 оноо · 10 самбар · 6 дамжуулалт",
+        "https://www.fiba.basketball/en/events/fiba-asia-cup-2029-pre-qualifiers/games/132591-MGL-INA"
+      ]
+    ],
+    "portraitTile": {
+      "file": "portraits-1.webp",
+      "col": 1,
+      "row": 2
+    }
+  },
+  {
+    "id": "tugstsogt",
+    "name": "Н. Төгсцогт",
+    "latin": "Tugstsogt Nyambayar",
+    "sport": "Бокс",
+    "authority": "WBC",
+    "source": "https://wbcboxing.com/en/king-tug-motivated/",
+    "photo": "https://images.squarespace-cdn.com/content/v1/59ee4bbd18b27dd69e7b194c/1516057379490-DM0F0X5YSIZQ40CWYDHA/IMG_0038.JPG",
+    "stats": [
+      [
+        "Олимп",
+        "Лондон 2012 · мөнгө"
+      ],
+      [
+        "Мэргэжлийн бокс",
+        "WBC дэлхийн бүсний төлөө өрсөлдсөн"
+      ]
+    ],
+    "resultsUrl": "https://wbcboxing.com/en/king-tug-motivated/",
+    "results": [
+      [
+        "2012",
+        "Лондонгийн олимп",
+        "Мөнгөн медаль",
+        "https://wbcboxing.com/en/king-tug-motivated/"
+      ],
+      [
+        "2009",
+        "Сонирхогчдын ДАШТ",
+        "Мөнгөн медаль",
+        "https://boxrec.com/wiki/index.php/Tugstsogt_Nyambayar"
+      ]
+    ],
+    "portraitTile": {
+      "file": "portraits-1.webp",
+      "col": 2,
+      "row": 2
+    }
+  },
+  {
+    "id": "ijf-13854",
+    "name": "Ц. Цогтбаатар",
+    "latin": "Tsogtbaatar Tsend-Ochir",
+    "sport": "Жүдо",
+    "authority": "IJF",
+    "source": "https://ijf.org/judoka/13854",
+    "photo": "https://78884ca60822a34fb0e6-082b8fd5551e97bc65e327988b444396.ssl.cf3.rackcdn.com/profiles/350/13854.jpg",
+    "stats": [
+      [
+        "Жин",
+        "−73 кг"
+      ],
+      [
+        "ДАШТ",
+        "2022 · алт"
+      ],
+      [
+        "Олимп",
+        "Токио 2020 · хүрэл"
+      ]
+    ],
+    "resultsUrl": "https://ijf.org/judoka/13854",
+    "results": [
+      [
+        "2024-04-20",
+        "Азийн АШТ",
+        "7-р байр",
+        "https://ijf.org/judoka/13854"
+      ],
+      [
+        "2023-09-24",
+        "Ханжоугийн Азийн наадам",
+        "Хүрэл",
+        "https://ijf.org/judoka/13854"
+      ]
+    ],
+    "portraitTile": {
+      "file": "portraits-2.webp",
+      "col": 0,
+      "row": 0
+    }
+  },
+  {
+    "id": "ijf-209",
+    "name": "М. Уранцэцэг",
+    "latin": "Urantsetseg Munkhbat",
+    "sport": "Жүдо",
+    "authority": "IJF",
+    "source": "https://ijf.org/judoka/209",
+    "photo": "https://78884ca60822a34fb0e6-082b8fd5551e97bc65e327988b444396.ssl.cf3.rackcdn.com/profiles/350/209.jpg",
+    "stats": [
+      [
+        "Жин",
+        "−48 кг"
+      ],
+      [
+        "Олимп",
+        "Токио 2020 · хүрэл"
+      ],
+      [
+        "ДАШТ",
+        "2021 · хүрэл"
+      ]
+    ],
+    "resultsUrl": "https://ijf.org/judoka/209",
+    "results": [
+      [
+        "2021",
+        "Токиогийн олимп",
+        "Хүрэл",
+        "https://ijf.org/judoka/209"
+      ],
+      [
+        "2021",
+        "Унгарын ДАШТ",
+        "Хүрэл",
+        "https://ijf.org/judoka/209"
+      ]
+    ],
+    "portraitTile": {
+      "file": "portraits-2.webp",
+      "col": 1,
+      "row": 0
+    }
+  },
+  {
+    "id": "ijf-101203",
+    "name": "Б. Бумхишиг",
+    "latin": "Bumkhishig Bumtsend",
+    "sport": "Жүдо",
+    "authority": "IJF",
+    "source": "https://ijf.org/judoka/101203",
+    "photo": "https://78884ca60822a34fb0e6-082b8fd5551e97bc65e327988b444396.ssl.cf3.rackcdn.com/profiles/350/101203.jpg",
+    "stats": [
+      [
+        "Өсвөрийн ангилал",
+        "−57 кг"
+      ],
+      [
+        "Ташкент 2026",
+        "Хүрэл"
+      ]
+    ],
+    "resultsUrl": "https://ijf.org/judoka/101203",
+    "results": [
+      [
+        "2026-11-24",
+        "Saber Tashkent Grand Prix Cadets",
+        "Хүрэл",
+        "https://ijf.org/members/country/MGL/results"
+      ]
+    ],
+    "rank": {
+      "position": 47,
+      "discipline": "Өсвөр · −57 кг",
+      "asOf": "2026-11-02"
+    },
+    "portraitTile": {
+      "file": "portraits-2.webp",
+      "col": 2,
+      "row": 0
+    }
+  },
+  {
+    "id": "uww-gankhuyag",
+    "name": "Г. Ганхуяг",
+    "latin": "Gankhuyag Ganbaatar",
+    "sport": "Чөлөөт бөх",
+    "authority": "UWW",
+    "source": "https://uww.org/athletes/ganbaatar-gankhuyag",
+    "photo": "https://athena.uww.org/public/person/42696/picture.jpg",
+    "stats": [
+      [
+        "2026 · UWW ялалт/ялагдал",
+        "9–9"
+      ],
+      [
+        "2026 · медаль",
+        "2"
+      ],
+      [
+        "Жин",
+        "97 кг"
+      ]
+    ],
+    "resultsUrl": "https://uww.org/athletes/ganbaatar-gankhuyag",
+    "results": [],
+    "portraitTile": {
+      "file": "portraits-2.webp",
+      "col": 0,
+      "row": 1
+    }
+  },
+  {
+    "id": "uww-zanabazar",
+    "name": "З. Занабазар",
+    "latin": "Zanabazar Zandanbud",
+    "sport": "Чөлөөт бөх",
+    "authority": "UWW",
+    "source": "https://uww.org/athletes/zandanbud-zanabazar",
+    "photo": "https://athena.uww.org/public/person/18591/picture.jpg",
+    "stats": [
+      [
+        "ДАШТ",
+        "2022 · хүрэл"
+      ],
+      [
+        "Жин",
+        "57 кг"
+      ]
+    ],
+    "resultsUrl": "https://uww.org/athletes/zandanbud-zanabazar",
+    "results": [
+      [
+        "2022",
+        "Чөлөөт бөхийн ДАШТ",
+        "Хүрэл",
+        "https://uww.org/athletes/zandanbud-zanabazar"
+      ]
+    ],
+    "portraitTile": {
+      "file": "portraits-2.webp",
+      "col": 1,
+      "row": 1
+    }
+  },
+  {
+    "id": "uww-narankhuu",
+    "name": "Н. Наранхүү",
+    "latin": "Narankhuu Narmandakh",
+    "sport": "Чөлөөт бөх",
+    "authority": "UWW",
+    "source": "https://uww.org/athletes/narmandakh-narankhuu",
+    "photo": "https://athena.uww.org/public/person/40770/picture.jpg",
+    "stats": [
+      [
+        "ДАШТ",
+        "2022 · хүрэл"
+      ],
+      [
+        "Жин",
+        "61 кг"
+      ]
+    ],
+    "resultsUrl": "https://uww.org/athletes/narmandakh-narankhuu",
+    "results": [
+      [
+        "2022",
+        "Чөлөөт бөхийн ДАШТ",
+        "Хүрэл",
+        "https://uww.org/athletes/narmandakh-narankhuu"
+      ]
+    ],
+    "portraitTile": {
+      "file": "portraits-2.webp",
+      "col": 2,
+      "row": 1
+    }
   },
   {
     "id": "ariuntsetseg",
@@ -328,7 +734,12 @@
         "5 оноо · 5 самбар",
         "https://www.fiba.basketball/en/news/mongolia-upset-usa-at-fiba-3x3-world-cup-2025-quarter-finals"
       ]
-    ]
+    ],
+    "portraitTile": {
+      "file": "portraits-2.webp",
+      "col": 0,
+      "row": 2
+    }
   },
   {
     "id": "uww-delgermaa",
@@ -356,7 +767,12 @@
         "Хүрэл медаль",
         ""
       ]
-    ]
+    ],
+    "portraitTile": {
+      "file": "portraits-2.webp",
+      "col": 1,
+      "row": 2
+    }
   },
   {
     "id": "uww-orkhon",
@@ -372,7 +788,12 @@
         "62 кг"
       ]
     ],
-    "resultsUrl": "https://uww.org/athletes/purevdorj-orkhon"
+    "resultsUrl": "https://uww.org/athletes/purevdorj-orkhon",
+    "portraitTile": {
+      "file": "portraits-2.webp",
+      "col": 2,
+      "row": 2
+    }
   },
   {
     "id": "narantungalag",
@@ -392,7 +813,12 @@
         "ONE Featherweight дэлхийн аварга, 2014"
       ]
     ],
-    "resultsUrl": "https://www.onefc.com/athletes/narantungalag-jadambaa/"
+    "resultsUrl": "https://www.onefc.com/athletes/narantungalag-jadambaa/",
+    "portraitTile": {
+      "file": "portraits-3.webp",
+      "col": 0,
+      "row": 0
+    }
   },
   {
     "id": "shinechagtga",
@@ -412,7 +838,12 @@
         "3"
       ]
     ],
-    "resultsUrl": "https://www.onefc.com/athletes/shinechagtga-zoltsetseg/"
+    "resultsUrl": "https://www.onefc.com/athletes/shinechagtga-zoltsetseg/",
+    "portraitTile": {
+      "file": "portraits-3.webp",
+      "col": 1,
+      "row": 0
+    }
   },
   {
     "id": "ser-od",
@@ -439,7 +870,12 @@
         "71-р байр · 2:42:33",
         "https://worldathletics.org/competitions/olympic-games/the-xxxiii-the-olympic-games-7153115/country/mongolia"
       ]
-    ]
+    ],
+    "portraitTile": {
+      "file": "portraits-3.webp",
+      "col": 2,
+      "row": 0
+    }
   },
   {
     "id": "khishigsaikhan",
@@ -466,7 +902,12 @@
         "46-р байр · 2:33:26",
         "https://worldathletics.org/competitions/olympic-games/the-xxxiii-the-olympic-games-7153115/country/mongolia"
       ]
-    ]
+    ],
+    "portraitTile": {
+      "file": "portraits-3.webp",
+      "col": 0,
+      "row": 1
+    }
   },
   {
     "id": "ijf-8325",
@@ -544,6 +985,11 @@
       "position": 9,
       "discipline": "-63 кг",
       "asOf": "2026-11-30"
+    },
+    "portraitTile": {
+      "file": "portraits-3.webp",
+      "col": 1,
+      "row": 1
     }
   },
   {
@@ -634,6 +1080,11 @@
       "position": 8,
       "discipline": "-73 кг",
       "asOf": "2026-11-30"
+    },
+    "portraitTile": {
+      "file": "portraits-3.webp",
+      "col": 2,
+      "row": 1
     }
   },
   {
@@ -724,6 +1175,11 @@
       "position": 11,
       "discipline": "-48 кг",
       "asOf": "2026-11-30"
+    },
+    "portraitTile": {
+      "file": "portraits-3.webp",
+      "col": 0,
+      "row": 2
     }
   },
   {
@@ -751,6 +1207,11 @@
       "position": 10,
       "discipline": "-57 кг",
       "asOf": ""
+    },
+    "portraitTile": {
+      "file": "portraits-3.webp",
+      "col": 1,
+      "row": 2
     }
   },
   {
@@ -835,6 +1296,11 @@
       "position": 11,
       "discipline": "-52 кг",
       "asOf": "2026-11-30"
+    },
+    "portraitTile": {
+      "file": "portraits-3.webp",
+      "col": 2,
+      "row": 2
     }
   },
   {
@@ -857,7 +1323,12 @@
     ],
     "rankingUrl": "https://ijf.org/judoka/63554/wrl",
     "resultsUrl": "https://ijf.org/judoka/63554/results",
-    "results": []
+    "results": [],
+    "portraitTile": {
+      "file": "portraits-4.webp",
+      "col": 0,
+      "row": 0
+    }
   },
   {
     "id": "ijf-25494",
@@ -935,6 +1406,11 @@
       "position": 20,
       "discipline": "-60 кг",
       "asOf": "2026-11-30"
+    },
+    "portraitTile": {
+      "file": "portraits-4.webp",
+      "col": 1,
+      "row": 0
     }
   },
   {
@@ -1013,6 +1489,11 @@
       "position": 21,
       "discipline": "+100 кг",
       "asOf": "2026-11-30"
+    },
+    "portraitTile": {
+      "file": "portraits-4.webp",
+      "col": 2,
+      "row": 0
     }
   },
   {
@@ -1035,7 +1516,12 @@
     ],
     "rankingUrl": "https://ijf.org/judoka/65657/wrl",
     "resultsUrl": "https://ijf.org/judoka/65657/results",
-    "results": []
+    "results": [],
+    "portraitTile": {
+      "file": "portraits-4.webp",
+      "col": 0,
+      "row": 1
+    }
   },
   {
     "id": "ijf-16709",
@@ -1057,7 +1543,12 @@
     ],
     "rankingUrl": "https://ijf.org/judoka/16709/wrl",
     "resultsUrl": "https://ijf.org/judoka/16709/results",
-    "results": []
+    "results": [],
+    "portraitTile": {
+      "file": "portraits-4.webp",
+      "col": 1,
+      "row": 1
+    }
   },
   {
     "id": "ijf-27365",
@@ -1129,6 +1620,11 @@
       "position": 42,
       "discipline": "-60 кг",
       "asOf": "2026-11-30"
+    },
+    "portraitTile": {
+      "file": "portraits-4.webp",
+      "col": 2,
+      "row": 1
     }
   },
   {
@@ -1201,6 +1697,11 @@
       "position": 48,
       "discipline": "+100 кг",
       "asOf": "2026-11-30"
+    },
+    "portraitTile": {
+      "file": "portraits-4.webp",
+      "col": 0,
+      "row": 2
     }
   },
   {
@@ -1223,7 +1724,12 @@
     ],
     "rankingUrl": "https://ijf.org/judoka/55434/wrl",
     "resultsUrl": "https://ijf.org/judoka/55434/results",
-    "results": []
+    "results": [],
+    "portraitTile": {
+      "file": "portraits-4.webp",
+      "col": 1,
+      "row": 2
+    }
   },
   {
     "id": "ijf-26591",
@@ -1289,6 +1795,11 @@
       "position": 56,
       "discipline": "-66 кг",
       "asOf": "2026-11-30"
+    },
+    "portraitTile": {
+      "file": "portraits-4.webp",
+      "col": 2,
+      "row": 2
     }
   },
   {
@@ -1367,6 +1878,11 @@
       "position": 64,
       "discipline": "-81 кг",
       "asOf": "2026-11-30"
+    },
+    "portraitTile": {
+      "file": "portraits-5.webp",
+      "col": 0,
+      "row": 0
     }
   },
   {
@@ -1427,6 +1943,11 @@
       "position": 65,
       "discipline": "-66 кг",
       "asOf": "2026-11-30"
+    },
+    "portraitTile": {
+      "file": "portraits-5.webp",
+      "col": 1,
+      "row": 0
     }
   },
   {
@@ -1449,7 +1970,12 @@
     ],
     "rankingUrl": "https://ijf.org/judoka/14604/wrl",
     "resultsUrl": "https://ijf.org/judoka/14604/results",
-    "results": []
+    "results": [],
+    "portraitTile": {
+      "file": "portraits-5.webp",
+      "col": 2,
+      "row": 0
+    }
   },
   {
     "id": "ijf-69411",
@@ -1533,6 +2059,11 @@
       "position": 25,
       "discipline": "-52 кг",
       "asOf": "2026-11-30"
+    },
+    "portraitTile": {
+      "file": "portraits-5.webp",
+      "col": 0,
+      "row": 1
     }
   },
   {
@@ -1605,6 +2136,11 @@
       "position": 24,
       "discipline": "+78 кг",
       "asOf": "2026-11-30"
+    },
+    "portraitTile": {
+      "file": "portraits-5.webp",
+      "col": 1,
+      "row": 1
     }
   },
   {
@@ -1671,6 +2207,11 @@
       "position": 36,
       "discipline": "+78 кг",
       "asOf": "2026-11-30"
+    },
+    "portraitTile": {
+      "file": "portraits-5.webp",
+      "col": 2,
+      "row": 1
     }
   },
   {
@@ -1725,6 +2266,11 @@
       "position": 85,
       "discipline": "-57 кг",
       "asOf": "2026-11-30"
+    },
+    "portraitTile": {
+      "file": "portraits-5.webp",
+      "col": 0,
+      "row": 2
     }
   },
   {
@@ -1755,6 +2301,11 @@
     ],
     "rankingUrl": "https://ijf.org/judoka/40350/wrl",
     "resultsUrl": "https://ijf.org/judoka/40350/results",
-    "results": []
+    "results": [],
+    "portraitTile": {
+      "file": "portraits-5.webp",
+      "col": 1,
+      "row": 2
+    }
   }
 ]
